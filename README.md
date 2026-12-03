@@ -2,19 +2,22 @@
 
 A responsive, luxury-inspired storefront built with Next.js App Router, React, strict TypeScript and a client-side mock commerce architecture. This is a portfolio demonstration, not a production commerce platform.
 
-## Features
+**Live demo:** https://velore-ten.vercel.app/  
+**Source code:** https://github.com/mohsenjahangir/velore
 
-- Editorial homepage, category navigation, product catalogue, search, category/price/availability filters and sorting.
+## Highlights
+
+- Editorial homepage, category navigation and product catalogue.
+- Product search, category/price/availability filters and sorting.
 - Product detail pages with image galleries, size/color selection, stock state, quantity control and related products.
 - Persistent Zustand cart and wishlist, including variant-aware cart lines.
-- Validated demo checkout (React Hook Form + Zod), order confirmation and simulated authentication.
-- Account overview and mock order history.
-- Admin analytics dashboard with Recharts visualizations and illustrative store metrics.
-- TanStack Query data access layer, responsive layouts, semantic controls and essential store tests.
+- Validated demo checkout with React Hook Form and Zod, order confirmation and simulated authentication.
+- Account overview, mock order history and admin analytics dashboard with Recharts.
+- TanStack Query data-access layer, responsive layouts, semantic controls and store tests.
 
-## Stack
+## Tech stack
 
-Next.js 15 App Router, React 19, TypeScript strict mode, Tailwind CSS, MUI dependency available for selected future components, Zustand, TanStack Query, React Hook Form, Zod, Recharts, Lucide React, Vitest, Testing Library.
+Next.js 15 App Router · React 19 · TypeScript (strict) · Tailwind CSS · Zustand · TanStack Query · React Hook Form · Zod · Recharts · Lucide React · Vitest · Testing Library
 
 ## Run locally
 
@@ -27,21 +30,19 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Commands
+## Quality commands
 
-- `npm run dev` — development server
 - `npm run typecheck` — strict TypeScript check
-- `npm test` — Vitest suite
-- `npm run build` — production build
-- `npm start` — serve production build
+- `npm test` — run the Vitest suite
+- `npm run build` — create a production build
 
-## Project structure
+## Architecture
 
 ```text
 src/
   app/                 App Router pages and global styles
     admin/             Mock analytics dashboard
-    account/            Simulated account
+    account/           Simulated account
     cart/               Cart
     checkout/           Checkout and confirmation
     login/ register/    Simulated authentication
@@ -54,30 +55,19 @@ src/
   types/                Shared domain types
 ```
 
-## State and API architecture
+- Zustand manages cart, wishlist and the simulated user session; its persist middleware stores state in browser Local Storage.
+- TanStack Query wraps mock product and order API functions, providing a familiar asynchronous data boundary and cache.
+- Product and order fixtures are centralized in `src/data/products.ts` and use strongly typed records.
+- Checkout validates input in the browser, stores a non-sensitive demo order summary in session storage, clears the cart and navigates to confirmation.
 
-- Zustand owns client state for cart, wishlist and the simulated user session. The `persist` middleware stores state in browser LocalStorage.
-- TanStack Query wraps the mock product and order API functions. This gives the UI a familiar asynchronous data boundary, cache and loading/error states without a backend.
-- Product and order fixtures are centralized in `src/data/products.ts`. Product records are strongly typed.
-- Checkout validates user input in the browser, writes a non-sensitive demo order summary to session storage, clears the cart and navigates to confirmation.
+## Demo behavior and limitations
+
+- No backend, real payment processor, shipping provider, inventory synchronization or email delivery.
+- Authentication and checkout are demonstrations only. Do not enter real passwords or payment information.
+- Admin metrics and order history use mock data.
+- Product photography uses remote Unsplash URLs and requires an internet connection.
+- The mobile catalogue filter control is a lightweight demo interaction; some filters are available only on desktop.
 
 ## Demo account
 
 No fixed credentials are required. Use any valid email and a password of at least six characters on `/login`, or create a local profile on `/register`. This is simulated authentication and is not secure.
-
-## Images
-
-The catalogue uses curated Unsplash image URLs. `next/image` is configured with `unoptimized: true` so remote image hosts do not require runtime image optimization configuration. A live internet connection is needed to load these photographs. If an image provider changes access, replace the image URL in the centralized product data. The image layout reserves aspect ratio to avoid layout shifts.
-
-## Known limitations
-
-- No backend, real payment processor, shipping provider, inventory synchronization or email delivery.
-- Authentication and checkout are demonstrations only; do not enter real passwords or payment information.
-- Admin metrics and order history are mock data.
-- Product photography is remote Unsplash content rather than locally bundled originals.
-- The newsletter route demonstrates a form endpoint and does not subscribe to a mailing list.
-- The mobile catalogue filter control is a lightweight demo interaction; category and stock filters are available on desktop and search/sort/price controls remain available across sizes.
-
-## Quality notes
-
-Run `npm run typecheck`, `npm test` and `npm run build` in the target environment after installing dependencies. The ZIP excludes generated `.next` and `node_modules` directories.
