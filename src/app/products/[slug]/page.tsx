@@ -12,9 +12,9 @@ export default function ProductDetail(){
  const [size,setSize]=useState("");const [color,setColor]=useState(p?.colors[0]||"");const [qty,setQty]=useState(1);const [image,setImage]=useState(0);
  const add=useStore(s=>s.addToCart);const saved=useStore(s=>p?s.wishlist.includes(p.id):false);const toggle=useStore(s=>s.toggleWishlist);
  if(!p)return <main className="container empty-state"><h2>Piece not found</h2><Link href="/shop" className="button">Back to shop</Link></main>;
- return <main className="container"><div className="detail"><div className="gallery">
-  <div className="gallery-main"><Image src={p.images[image]||p.image} alt={p.name} fill priority sizes="(max-width: 640px) 100vw, 55vw"/></div>
-  <div className="gallery-thumbs">{p.images.map((src,i)=><button key={src} className={image===i?"selected":""} onClick={()=>setImage(i)} aria-label={`View image ${i+1}`}><Image src={src} alt="" fill sizes="100px"/></button>)}</div>
+ return <main className="container"><div className="detail"><div className="gallery" style={{display:"block"}}>
+  <div className="gallery-main" style={{position:"relative",width:"100%",aspectRatio:"0.82",background:"#eeeae2",overflow:"hidden"}}><Image src={p.images[image]||p.image} alt={p.name} fill priority sizes="(max-width: 640px) 100vw, 55vw" style={{objectFit:"cover"}}/></div>
+  <div className="gallery-thumbs" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:10,marginTop:12}}>{p.images.map((src,i)=><button key={src} className={image===i?"selected":""} onClick={()=>setImage(i)} aria-label={`View image ${i+1}`} style={{position:"relative",aspectRatio:"0.82",padding:0,border:image===i?"1px solid #222":"1px solid transparent",background:"#eeeae2",overflow:"hidden"}}><Image src={src} alt="" fill sizes="100px" style={{objectFit:"cover"}}/></button>)}</div>
  </div><div className="detail-info"><div className="breadcrumbs"><Link href="/">Home</Link> / <Link href="/shop">Shop</Link> / {p.category}</div>
   <span className="eyebrow">THE VELORE EDIT</span><h1>{p.name}</h1><div className="detail-price">${p.price.toFixed(2)}</div><p className="detail-desc">{p.description}</p>
   <div className="option-label">Color — {color}</div><div className="swatches">{p.colors.map(c=><button className={`swatch ${color===c?"selected":""}`} key={c} onClick={()=>setColor(c)}>{c}</button>)}</div>
