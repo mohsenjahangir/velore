@@ -66,7 +66,7 @@ src/
 - Authentication and checkout are demonstrations only. Do not enter real passwords or payment information.
 - Admin metrics and order history use mock data.
 - Product photography uses remote Unsplash URLs and requires an internet connection.
-- The mobile catalogue filter control is a lightweight demo interaction; some filters are available only on desktop.
+- Catalogue filters remain available on mobile and desktop layouts.
 
 ## Demo account
 
