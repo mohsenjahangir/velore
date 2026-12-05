@@ -30,3 +30,36 @@
 .promo-applied button{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:10px;margin-left:6px}
 .quantity button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:640px){.cart-promo{padding:16px}.promo-controls{gap:7px}.promo-controls .button{padding:10px 12px}}
+
+/* Editorial finish: quieter surfaces, stronger focus and consistent motion */
+::selection{background:#c9b99f;color:#22221f}
+:focus-visible{outline:2px solid #9a8060;outline-offset:4px}
+.header{backdrop-filter:blur(16px);box-shadow:0 5px 24px rgba(34,34,31,.035)}
+.wordmark{transition:opacity .2s ease}
+.wordmark:hover{opacity:.72}
+.nav a{position:relative;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:#a58d6d;transition:right .22s ease}
+.nav a:hover::after{right:0}
+.hero{isolation:isolate;position:relative}
+.hero-copy{position:relative;z-index:1}
+.hero-image img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero:hover .hero-image img{transform:scale(1.025)}
+.button{min-height:46px;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+.button:hover{transform:translateY(-2px)}
+.category-tile{isolation:isolate}
+.category-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(25,24,21,.14));pointer-events:none}
+.category-tile span{z-index:1;transition:transform .25s ease,background .25s ease}
+.category-tile:hover span{transform:translateY(-3px);background:#fff}
+.product-card{min-width:0}
+.product-image{background:linear-gradient(145deg,#eeece6,#e2ded5)}
+.product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+.product-card:hover .product-image img{transform:scale(1.045)}
+.product-name{line-height:1.5;transition:color .2s ease}
+.product-card:hover .product-name{color:#8f7658}
+.heart-btn{transition:transform .2s ease,background .2s ease}
+.heart-btn:hover{transform:scale(1.07);background:#fff}
+.field:focus,.select:focus,.form-field input:focus,.form-field select:focus,.form-field textarea:focus,.promo-controls input:focus{border-color:#a58d6d;box-shadow:0 0 0 3px rgba(165,141,109,.12)}
+.summary,.auth-card,.chart-box,.stat-card{border:1px solid rgba(34,34,31,.045)}
+.footer{border-top:1px solid var(--line)}
+@media(max-width:640px){.hero-image img{transform:none!important}.category-tile:hover span{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
