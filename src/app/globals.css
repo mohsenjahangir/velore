@@ -157,3 +157,65 @@ body{background:var(--paper);color:var(--ink);font-family:'Manrope','DM Sans',sa
 @media(max-width:1100px){.container{width:calc(100% - 64px)}.header-inner{width:calc(100% - 64px)}.hero-copy{padding:65px 5vw}.hero h1{font-size:clamp(50px,6vw,72px)}.nav{gap:22px}.shop-layout{gap:32px}.detail{gap:38px}}
 @media(max-width:640px){.announcement-bar{height:30px;font-size:7px;letter-spacing:.12em}.announcement-bar span+span{display:none}.header{height:64px}.header-inner{width:calc(100% - 28px)}.wordmark{font-size:21px}.hero{min-height:0;display:flex;flex-direction:column-reverse}.hero-image{height:430px;min-height:430px}.hero-copy{padding:48px 26px 42px}.hero h1{font-size:52px;margin:20px 0}.hero p{font-size:12px}.hero-note{margin-top:36px}.hero-image-caption{font-size:7px;right:14px;bottom:14px}.section{padding:66px 0}.section-head h2{font-size:30px}.category-tile{height:230px}.category-tile span{font-size:19px;left:12px;bottom:14px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}.product-image{aspect-ratio:.72}.product-meta{gap:5px}.product-name,.product-meta strong{font-size:10px}.editorial{min-height:0}.editorial-image{min-height:340px}.editorial-copy{padding:48px 28px}.newsletter{padding:70px 16px}.newsletter h2{font-size:32px}.footer{padding:44px 22px 20px}.page-head{padding:45px 0 28px}.page-head h1{font-size:42px}.shop-layout{display:block}.detail-info h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.hero-image img,.category-tile img,.product-image img{transition:none}}
+
+
+/* VELORE — campaign-led homepage redesign */
+.announcement-bar{height:36px;gap:clamp(20px,5vw,84px);font-size:8px;letter-spacing:.19em}
+.header{height:78px;z-index:40}
+.header-inner{max-width:1760px}
+.hero--campaign{display:flex;position:relative;min-height:clamp(650px,calc(100svh - 114px),900px);height:calc(100svh - 114px);max-height:900px;overflow:hidden;background:#5c554b;color:#fff;isolation:isolate}
+.hero--campaign .hero-background{z-index:-3;object-fit:cover;object-position:center 38%;animation:heroReveal 1.15s ease-out both}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(17,18,16,.72) 0%,rgba(17,18,16,.48) 34%,rgba(17,18,16,.08) 72%,rgba(17,18,16,.08) 100%),linear-gradient(0deg,rgba(17,18,16,.26),transparent 30%)}
+.hero-copy--campaign{width:min(1600px,100%);margin:0 auto;padding:clamp(60px,9vw,150px) 7vw;align-self:center;display:flex;align-items:flex-start;justify-content:center;position:relative;z-index:2;animation:copyReveal .8s .15s ease-out both}
+.hero-copy--campaign .hero-index{color:#e0d7c8;font-size:9px;letter-spacing:.23em}
+.hero-copy--campaign h1{color:#fff;font:500 clamp(76px,10.5vw,158px)/.84 'Playfair Display',Georgia,serif;letter-spacing:-.075em;margin:34px 0 30px;max-width:850px;text-wrap:balance}
+.hero-copy--campaign h1 em{color:#d8c6a9;font-weight:500}
+.hero-copy--campaign p{color:rgba(255,255,255,.82);font-size:14px;line-height:1.9;max-width:390px;margin:0 0 34px}
+.button--campaign{background:#f8f7f3;color:#1b1b18;border-color:#f8f7f3;min-height:54px;padding:18px 27px;font-size:9px;letter-spacing:.16em}
+.button--campaign:hover{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+.hero-copy--campaign .hero-note{color:rgba(255,255,255,.66);font-size:8px;letter-spacing:.2em;margin-top:58px}
+.hero-side-note{position:absolute;right:34px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:8px;letter-spacing:.22em;color:rgba(255,255,255,.78)}
+.hero-pagination{position:absolute;right:7vw;bottom:36px;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7);font-size:9px;letter-spacing:.15em}
+.hero-pagination span{color:white;font-size:13px}
+.hero-pagination i{width:42px;height:1px;background:rgba(255,255,255,.65);display:block}
+.brand-strip{min-height:72px;background:#e9e6de;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,65px);padding:20px 24px;color:#625f57;font-size:8px;letter-spacing:.2em;text-align:center}
+.brand-strip b{font-size:12px;font-weight:400;color:#9b8669}
+.category-section{padding-top:120px;padding-bottom:110px}
+.section-head{align-items:end}
+.section-head h2{font-size:clamp(36px,4vw,54px);letter-spacing:-.045em}
+.section-head .eyebrow{letter-spacing:.22em}
+.category-grid--editorial{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.category-grid--editorial .category-tile{height:clamp(320px,40vw,590px);position:relative;overflow:hidden;background:#dedbd3}
+.category-grid--editorial .category-tile img{object-fit:cover;filter:saturate(.78);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.category-grid--editorial .category-tile::after{background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 35%,rgba(0,0,0,.44))}
+.category-grid--editorial .category-tile:hover img{transform:scale(1.055);filter:saturate(.98)}
+.category-number{position:absolute!important;left:18px!important;top:18px!important;bottom:auto!important;background:transparent!important;color:#fff!important;padding:0!important;font:400 9px Manrope,sans-serif!important;letter-spacing:.16em;text-shadow:0 1px 5px #333}
+.category-grid--editorial .category-title{left:20px;bottom:22px;font:500 clamp(20px,2vw,29px) 'Playfair Display',serif;color:#fff;background:none;padding:0;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.category-grid--editorial .category-arrow{position:absolute;right:19px;bottom:22px;left:auto;top:auto;background:none;color:#fff;padding:0;font:400 17px Manrope,sans-serif}
+.featured-section{padding-top:42px;padding-bottom:120px}
+.featured-section .section-head,.new-section .section-head{margin-bottom:42px}
+.manifesto{display:grid;grid-template-columns:1.08fr .92fr;min-height:700px;background:#e9e6de}
+.manifesto-image{position:relative;min-height:700px;overflow:hidden}
+.manifesto-image img{object-fit:cover;object-position:center;filter:saturate(.78)}
+.manifesto-image>span{position:absolute;left:26px;bottom:24px;color:white;font-size:8px;letter-spacing:.2em;text-shadow:0 1px 8px #333}
+.manifesto-copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(55px,8vw,130px)}
+.manifesto-copy h2{font:500 clamp(52px,6vw,86px)/.99 'Playfair Display',serif;letter-spacing:-.06em;margin:30px 0}
+.manifesto-copy h2 em{color:#89765d;font-weight:500}
+.manifesto-copy p{max-width:390px;color:#6d6a62;font-size:13px;line-height:2;margin:0 0 34px}
+.manifesto-link{font-size:9px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #8e887c;padding-bottom:10px}
+.manifesto-link span{margin-left:12px}
+.manifesto-index{position:absolute;bottom:35px;left:clamp(55px,8vw,130px);font-size:8px;letter-spacing:.19em;color:#89847a}
+.new-section{padding-top:120px;padding-bottom:120px}
+.newsletter{background:#f1f0eb;padding:112px 20px 120px}
+.newsletter h2{font-size:clamp(36px,4vw,54px);letter-spacing:-.045em}
+.newsletter>p{font-size:12px;line-height:1.8}
+.newsletter-form{margin-top:34px;max-width:500px}
+.newsletter-form input{font-size:11px;padding:17px 4px}
+.newsletter-form button{font-size:9px;letter-spacing:.16em}
+.newsletter-feedback{margin-top:18px;color:#54735b;font-size:11px}
+@keyframes heroReveal{from{transform:scale(1.045);opacity:.75}to{transform:scale(1);opacity:1}}
+@keyframes copyReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1600px){.hero-copy--campaign{padding-left:9vw}.category-section{padding-top:145px}.manifesto,.manifesto-image{min-height:780px}}
+@media(max-width:900px){.hero--campaign{height:calc(88svh - 114px);min-height:620px}.hero-copy--campaign{padding-left:7vw}.hero-copy--campaign h1{font-size:clamp(74px,11vw,112px)}.category-grid--editorial{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid--editorial .category-tile{height:440px}.manifesto,.manifesto-image{min-height:560px}.manifesto-copy{padding:55px}.manifesto-index{left:55px}.brand-strip{gap:20px}.brand-strip span:last-child{display:none}}
+@media(max-width:640px){.announcement-bar{height:30px;font-size:7px;letter-spacing:.12em}.announcement-bar span+span{display:none}.header{height:64px}.hero--campaign{height:calc(88svh - 94px);min-height:650px;max-height:780px}.hero--campaign .hero-background{object-position:58% center}.hero-shade{background:linear-gradient(90deg,rgba(17,18,16,.63),rgba(17,18,16,.16)),linear-gradient(0deg,rgba(17,18,16,.32),transparent 45%)}.hero-copy--campaign{padding:65px 27px 85px;justify-content:center}.hero-copy--campaign .hero-index{font-size:7px;letter-spacing:.17em}.hero-copy--campaign h1{font-size:clamp(66px,17vw,92px);line-height:.88;margin:26px 0}.hero-copy--campaign p{font-size:12px;max-width:290px}.hero-copy--campaign .hero-note{font-size:7px;margin-top:40px}.hero-side-note{right:13px;font-size:6px}.hero-pagination{right:24px;bottom:22px}.brand-strip{min-height:58px;gap:14px;font-size:7px;letter-spacing:.13em;overflow:hidden;white-space:nowrap}.brand-strip span:nth-of-type(3),.brand-strip b:nth-of-type(3){display:none}.category-section{padding-top:72px;padding-bottom:65px}.section-head{gap:18px}.section-head h2{font-size:32px}.section-head .text-link{font-size:8px;white-space:nowrap}.category-grid--editorial{gap:9px}.category-grid--editorial .category-tile{height:290px}.category-number{left:12px!important;top:13px!important}.category-grid--editorial .category-title{left:13px;bottom:16px;font-size:20px}.category-grid--editorial .category-arrow{right:13px;bottom:16px}.featured-section{padding-top:30px;padding-bottom:72px}.featured-section .section-head,.new-section .section-head{margin-bottom:25px}.manifesto{grid-template-columns:1fr;min-height:0}.manifesto-image{min-height:430px}.manifesto-copy{min-height:530px;padding:60px 28px 90px}.manifesto-copy h2{font-size:62px;margin:25px 0}.manifesto-copy p{font-size:12px}.manifesto-index{left:28px;bottom:30px}.new-section{padding-top:72px;padding-bottom:75px}.newsletter{padding:75px 20px 82px}.newsletter h2{font-size:34px}.newsletter>p{max-width:310px;margin:0 auto 20px}.newsletter-form{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.hero--campaign .hero-background,.hero-copy--campaign{animation:none}}
