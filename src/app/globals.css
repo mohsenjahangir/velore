@@ -63,3 +63,9 @@
 .footer{border-top:1px solid var(--line)}
 @media(max-width:640px){.hero-image img{transform:none!important}.category-tile:hover span{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Wider desktop commerce layout: more room for product discovery without stretching text. */
+@media(min-width:1200px){.container{width:min(1600px,calc(100% - 96px))}.header-inner{width:min(1680px,calc(100% - 96px))}.footer{padding-left:max(48px,calc((100vw - 1600px)/2));padding-right:max(48px,calc((100vw - 1600px)/2))}.shop-layout{grid-template-columns:240px minmax(0,1fr);gap:52px}.detail{gap:88px}.cart-layout{grid-template-columns:minmax(0,1fr) 380px;gap:80px}.checkout-layout{grid-template-columns:minmax(0,1fr) 390px;gap:80px}.account-layout{grid-template-columns:240px minmax(0,1fr);gap:64px}}
+@media(min-width:1600px){.product-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 22px}.category-tile{height:360px}.hero{min-height:680px}.hero-image{min-height:680px}.hero-copy{padding-left:max(96px,calc((100vw - 1600px)/2));padding-right:7vw}.section{padding-top:110px;padding-bottom:110px}}
+@media(max-width:900px){.container{width:calc(100% - 40px)}}
