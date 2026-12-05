@@ -228,3 +228,32 @@ body{background:var(--paper);color:var(--ink);font-family:'Manrope','DM Sans',sa
   .hero--campaign .hero-background{object-position:58% 48%}
   .hero--campaign{margin-top:0}
 }
+
+
+/* Hero crop correction: keep the campaign portrait framed from the face down,
+   and give the image less vertical dominance on desktop and mobile. */
+.hero--campaign{
+  height:min(78svh,760px);
+  min-height:600px;
+  max-height:760px;
+}
+.hero--campaign .hero-background{
+  object-position:center 22%;
+}
+@media(max-width:640px){
+  .hero--campaign{
+    height:620px;
+    min-height:0;
+    max-height:620px;
+  }
+  .hero--campaign .hero-background{
+    object-position:56% 20%;
+  }
+  .hero-copy--campaign{
+    padding:48px 25px 58px;
+  }
+  .hero-copy--campaign h1{
+    font-size:clamp(58px,15vw,86px);
+    margin:24px 0 20px;
+  }
+}
