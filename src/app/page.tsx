@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ProductGrid from "@/components/ProductGrid";
 import { products } from "@/data/products";
 const cats=[["Outerwear","photo-1539109136881-3be0616acf4b"],["Knitwear","photo-1576566588028-4147f3842f27"],["Tops","photo-1596755389378-c31d21fd1273"],["Accessories","photo-1590874103328-eac38a683ce7"]];
-export default function Home(){const [newsletterEmail,setNewsletterEmail]=useState("");const [newsletterMessage,setNewsletterMessage]=useState("");const handleNewsletter=(event:React.FormEvent<HTMLFormElement>)=>{event.preventDefault();if(!newsletterEmail.trim())return;setNewsletterMessage("Thanks for joining us. This demo stores no email addresses.");setNewsletterEmail("");};return <>
+export default function Home(){const [newsletterEmail,setNewsletterEmail]=useState("");const [newsletterMessage,setNewsletterMessage]=useState("");const handleNewsletter=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();if(!newsletterEmail.trim())return;setNewsletterMessage("Thanks for joining us. This demo stores no email addresses.");setNewsletterEmail("");};return <>
 <section className="hero"><div className="hero-copy"><span className="eyebrow">The considered collection · 2026</span><h1 className="serif">Quietly<br/>considered.</h1><p>Thoughtful pieces. Enduring forms. A wardrobe built around what matters, made to be lived in.</p><Link href="/shop" className="button">Discover the collection <span>↗</span></Link></div><div className="hero-image"><Image src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1500&q=90" alt="Minimal fashion editorial" fill priority sizes="(max-width: 640px) 100vw, 55vw"/></div></section>
 <section className="section container"><div className="section-head"><div><span className="eyebrow">Find your form</span><h2>Shop by category</h2></div><Link href="/shop" className="text-link">View all</Link></div><div className="category-grid">{cats.map(([name,img])=><Link className="category-tile" key={name} href={`/shop?category=${name}`}><Image src={`https://images.unsplash.com/${img}?auto=format&fit=crop&w=700&q=85`} alt={name} fill sizes="25vw"/><span>{name}</span></Link>)}</div></section>
 <section className="section container"><div className="section-head"><div><span className="eyebrow">Chosen by you</span><h2>Considered essentials</h2></div><Link href="/shop" className="text-link">Shop all pieces</Link></div><ProductGrid items={products.filter(p=>p.isBestSeller).slice(0,4)}/></section>
