@@ -39,7 +39,7 @@ export default function Account() {
   const avatar = metadata.avatar_url || metadata.picture || metadata.avatar || "";
   const provider = String(user.app_metadata?.provider || "email");
   const providerName = provider === "google" ? "Google" : provider === "github" ? "GitHub" : "Email and password";
-  const initials = name.split(/\\s+/).filter(Boolean).slice(0, 2).map((part: string) => part[0]).join("").toUpperCase() || "V";
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((part: string) => part[0]).join("").toUpperCase() || "V";
   const githubUsername = metadata.user_name || metadata.preferred_username || "";
   const website = metadata.html_url || metadata.website || "";
   const emailVerified = Boolean(user.email_confirmed_at);
@@ -62,7 +62,7 @@ export default function Account() {
               <div><span>Email status</span><strong>{emailVerified ? "Verified" : "Not confirmed"}</strong></div>
               <div><span>Sign-in method</span><strong>{providerName}</strong></div>
               {githubUsername && <div><span>GitHub username</span><strong>@{githubUsername}</strong></div>}
-              {website && <div><span>Profile website</span><strong><a href={website} target="_blank" rel="noreferrer">{website.replace(/^https?:\\/\\//, "")}</a></strong></div>}
+              {website && <div><span>Profile website</span><strong><a href={website} target="_blank" rel="noreferrer">{website.replace(/^https?:\/\//, "")}</a></strong></div>}
             </div>
             <p className="velore-profile-note">Your profile details are provided by your sign-in account. Some details may not be available depending on your provider's privacy settings.</p>
           </section>
