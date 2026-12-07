@@ -39,7 +39,7 @@ export default function Header(){
  {mode==="signup"&&<label style={label}>Full name<input required value={name} onChange={e=>setName(e.target.value)} style={field} autoComplete="name"/></label>}
  <label style={label}>Email address<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} style={field} autoComplete="email"/></label>
  <label style={label}>Password<input required minLength={8} type="password" value={password} onChange={e=>setPassword(e.target.value)} style={field} autoComplete={mode==="login"?"current-password":"new-password"}/></label>
- <button disabled={busy||!supabase} type="submit" style={{...primary,opacity:busy||!supabase?.6:1}}>{busy?"Please wait…":mode==="login"?"Log in":"Create account"}</button>
+ <button disabled={busy||!supabase} type="submit" style={{...primary,opacity:busy || !supabase ? 0.6 : 1}}>{busy?"Please wait…":mode==="login"?"Log in":"Create account"}</button>
  </form></>}
  {message&&<p role="status" style={{fontSize:12,marginTop:16,color:"#55705d"}}>{message}</p>}
  {!supabase&&<p style={{fontSize:11,color:"#9b5b35",marginTop:16}}>Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to Vercel to activate authentication.</p>}
