@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProductGrid from "@/components/ProductGrid";
 import { products } from "@/data/products";
+import RecentlyViewed from "@/components/RecentlyViewed";
 
 const categories = [
   { name: "Outerwear", number: "01", image: "photo-1539109136881-3be0616acf4b" },
@@ -103,6 +104,7 @@ export default function Home() {
         <ProductGrid items={products.filter((product) => product.isNew)} />
       </section>
 
+      <RecentlyViewed />
       <section className="newsletter">
         <span className="eyebrow">A little note from us</span>
         <h2>Make room for good things.</h2>
