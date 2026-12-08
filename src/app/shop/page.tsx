@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { getProducts } from "@/lib/api";
 import ProductGrid from "@/components/ProductGrid";
+import ProductGridSkeleton from "@/components/ProductGridSkeleton";
 import { categories } from "@/data/products";
 
 function ShopContent() {
@@ -76,7 +77,7 @@ function ShopContent() {
                             <option value="popular">Most popular</option><option value="new">New arrivals</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option>
                         </select>
                     </div>
-                    {isLoading ? <p className="empty-state" role="status">Curating the collection…</p> : isError ? (
+                    {isLoading ? <ProductGridSkeleton count={8}/> : isError ? (
                         <div className="empty-state" role="alert"><h2>We couldn't load the collection.</h2><p>Please check your connection and try again.</p><button className="button light" type="button" onClick={() => void refetch()}>Try again</button></div>
                     ) : shown.length ? (
                         <><p className="eyebrow" style={{ marginBottom: 18 }} aria-live="polite">Showing {shown.length} of {data.length} pieces</p><ProductGrid items={shown} /></>
@@ -90,5 +91,5 @@ function ShopContent() {
 }
 
 export default function Shop() {
-    return <Suspense fallback={<p className="empty-state" role="status">Loading shop...</p>}><ShopContent /></Suspense>;
+    return <Suspense fallback={<main className="container"><div className="page-head"><span className="eyebrow">The VELORE collection</span><h1>Shop all</h1></div><ProductGridSkeleton count={8}/></main>}><ShopContent /></Suspense>;
 }
