@@ -8,7 +8,7 @@ type State = {
  removeFromCart: (id:string,size:string,color:string) => void;
  setQuantity: (id:string,size:string,color:string,quantity:number) => void;
  toggleWishlist: (id:string) => void; login: (user:Customer) => void; logout: () => void;
- clearCart: () => void; setPromoCode: (code:string) => void; clearPromoCode: () => void;
+ clearCart: () => void; clearWishlist: () => void; setPromoCode: (code:string) => void; clearPromoCode: () => void;
 };
 export const useStore = create<State>()(persist((set) => ({
  cart: [], wishlist: [], user: null, promoCode: "",
@@ -20,6 +20,6 @@ export const useStore = create<State>()(persist((set) => ({
  setQuantity: (id,size,color,quantity) => set(s=>({cart: quantity<=0?s.cart.filter(x=>!(x.productId===id&&x.size===size&&x.color===color)):s.cart.map(x=>x.productId===id&&x.size===size&&x.color===color?{...x,quantity}:x)})),
  toggleWishlist: id => set(s=>({wishlist:s.wishlist.includes(id)?s.wishlist.filter(x=>x!==id):[...s.wishlist,id]})),
  login: user => set({user}), logout:()=>set({user:null}),
- clearCart:()=>set({cart:[],promoCode:""}),
+ clearCart:()=>set({cart:[],promoCode:""}), clearWishlist:()=>set({wishlist:[]}),
  setPromoCode: (code) => set({promoCode:code}), clearPromoCode: () => set({promoCode:""})
 }),{name:"velore-store",storage:createJSONStorage(()=>localStorage)}));
