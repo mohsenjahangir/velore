@@ -11,7 +11,7 @@ A responsive, luxury-inspired storefront built with Next.js App Router, React, s
 - Product search, category/price/availability filters and sorting.
 - Editorial loading skeletons while the product collection is being fetched.
 - Product detail pages with image galleries, size/color selection, stock state, quantity control and related products.
-- Product-card quick view with variant selection and direct add-to-bag, without leaving the collection.
+- Product-card quick view with variant selection and direct add-to-bag, without leaving the collection.\n- Product size guide, low-stock messaging and estimated delivery window.\n- Recently viewed products on the home page.\n- Free-shipping progress meter in the shopping bag.\n- Save cart items for later, export the bag and clear it in one action.\n- Export and clear your wishlist.
 - Persistent Zustand cart and wishlist, including variant-aware cart lines.
 - Validated demo checkout with React Hook Form and Zod, order confirmation and simulated authentication.
 - Account overview, mock order history and admin analytics dashboard with Recharts.
