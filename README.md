@@ -17,6 +17,12 @@ A responsive, luxury-inspired storefront built with Next.js App Router, React, s
 - Account overview, mock order history and admin analytics dashboard with Recharts.
 - TanStack Query data-access layer, responsive layouts, semantic controls and store tests.
 
+## Interactive experience
+
+- The home-page collection orbit presents real catalogue products in a responsive CSS 3D carousel.
+- Category controls filter the existing product data; previous/next controls update the selected product and its details.
+- The scene uses CSS perspective and transforms rather than a heavyweight WebGL dependency.
+
 ## Tech stack
 
 Next.js 15 App Router · React 19 · TypeScript (strict) · Tailwind CSS · Zustand · TanStack Query · React Hook Form · Zod · Recharts · Lucide React · Vitest · Testing Library
