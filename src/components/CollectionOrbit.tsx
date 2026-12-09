@@ -43,7 +43,7 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
       </div>
 
       <div className="collection-orbit-showcase">
-        <div className="collection-orbit-stage" aria-label="Interactive three-dimensional product carousel">
+        <div className="collection-orbit-stage" key={active.slug} aria-label="Interactive three-dimensional product carousel">
           <div className="collection-orbit-disc collection-orbit-disc--outer"/>
           <div className="collection-orbit-disc collection-orbit-disc--inner"/>
           <button className="collection-orbit-card collection-orbit-card--previous" type="button" onClick={() => move(-1)} aria-label={`Previous product: ${previous.name}`}>
