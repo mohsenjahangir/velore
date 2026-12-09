@@ -6,6 +6,7 @@ import Link from "next/link";
 import ProductGrid from "@/components/ProductGrid";
 import { products } from "@/data/products";
 import RecentlyViewed from "@/components/RecentlyViewed";
+import CollectionOrbit from "@/components/CollectionOrbit";
 
 const categories = [
   { name: "Outerwear", number: "01", image: "photo-1539109136881-3be0616acf4b" },
@@ -56,6 +57,8 @@ export default function Home() {
       <div className="brand-strip">
         <span>LESS, BUT BETTER</span><b>✳</b><span>MADE TO BE LIVED IN</span><b>✳</b><span>STYLE WITHOUT THE NOISE</span><b>✳</b><span>LESS, BUT BETTER</span>
       </div>
+
+      <CollectionOrbit products={products} />
 
       <section className="section container category-section">
         <div className="section-head">
