@@ -5,9 +5,9 @@
 .brand-strip{animation:velore-fade-in .8s ease both}
 .collection-orbit-section{perspective:1400px}
 .collection-orbit-stage{transform-style:preserve-3d}
-.collection-orbit-disc--outer{animation:velore-orbit 32s linear infinite}
-.collection-orbit-disc--inner{animation:velore-orbit-reverse 38s linear infinite}
-.collection-orbit-card--active{animation:velore-product-float 7s ease-in-out infinite;will-change:transform}
+.collection-orbit-disc--outer{animation:velore-orbit 48s linear infinite}
+.collection-orbit-disc--inner{animation:velore-orbit-reverse 58s linear infinite}
+.collection-orbit-card--active{animation:velore-product-float 10s ease-in-out infinite;will-change:transform}
 .collection-orbit-card--previous,.collection-orbit-card--next{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s,filter .4s,box-shadow .4s}
 .collection-orbit-card--previous:hover,.collection-orbit-card--next:hover{filter:saturate(1.12);box-shadow:0 28px 48px rgba(38,35,29,.22)}
 .collection-orbit-card--active img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -36,3 +36,10 @@
 @keyframes velore-tile-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes velore-modal-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.hero--campaign .hero-background,.hero-copy--campaign>*,.brand-strip,.collection-orbit-disc--outer,.collection-orbit-disc--inner,.collection-orbit-card--active,.collection-orbit-product,.category-tile,.quick-view-backdrop,.size-guide-backdrop,.quick-view-dialog,.size-guide-dialog{animation:none!important}.collection-orbit-card,.collection-orbit-card img,.category-tile img,.product-card,.product-card img,.collection-orbit-categories button,.collection-orbit-actions button,.collection-orbit-actions a{transition:none!important;transform:none!important}}
+
+.collection-orbit-stage{touch-action:pan-y;user-select:none}
+.collection-orbit-stage:focus-visible{outline:2px solid #9a8060;outline-offset:8px}
+.collection-orbit-stage:hover .collection-orbit-disc--outer,.collection-orbit-stage:focus-within .collection-orbit-disc--outer,.collection-orbit-stage:hover .collection-orbit-disc--inner,.collection-orbit-stage:focus-within .collection-orbit-disc--inner{animation-play-state:paused}
+.collection-orbit-card:disabled,.collection-orbit-actions button:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+.collection-orbit-actions button:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.collection-orbit-stage:hover .collection-orbit-disc--outer,.collection-orbit-stage:focus-within .collection-orbit-disc--outer,.collection-orbit-stage:hover .collection-orbit-disc--inner,.collection-orbit-stage:focus-within .collection-orbit-disc--inner{animation:none}}
