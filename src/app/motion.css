@@ -1,0 +1,38 @@
+/* VELORE motion language: slow editorial movement, never distracting. */
+.hero--campaign .hero-background{transform:scale(1.045);animation:velore-hero-settle 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy--campaign>*{animation:velore-copy-rise .75s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy--campaign>*:nth-child(2){animation-delay:100ms}.hero-copy--campaign>*:nth-child(3){animation-delay:190ms}.hero-copy--campaign>*:nth-child(4){animation-delay:280ms}.hero-copy--campaign>*:nth-child(5){animation-delay:370ms}
+.brand-strip{animation:velore-fade-in .8s ease both}
+.collection-orbit-section{perspective:1400px}
+.collection-orbit-stage{transform-style:preserve-3d}
+.collection-orbit-disc--outer{animation:velore-orbit 32s linear infinite}
+.collection-orbit-disc--inner{animation:velore-orbit-reverse 38s linear infinite}
+.collection-orbit-card--active{animation:velore-product-float 7s ease-in-out infinite;will-change:transform}
+.collection-orbit-card--previous,.collection-orbit-card--next{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s,filter .4s,box-shadow .4s}
+.collection-orbit-card--previous:hover,.collection-orbit-card--next:hover{filter:saturate(1.12);box-shadow:0 28px 48px rgba(38,35,29,.22)}
+.collection-orbit-card--active img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.collection-orbit-card--active:hover img{transform:scale(1.035)}
+.collection-orbit-product{animation:velore-copy-rise .55s cubic-bezier(.2,.7,.2,1) both}
+.collection-orbit-categories button,.collection-orbit-actions button,.collection-orbit-actions a{transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.collection-orbit-categories button:hover{transform:translateY(-2px)}
+.collection-orbit-actions button:hover{transform:translateY(-2px);border-color:#9a8060;background:#f0ede6}
+.collection-orbit-actions a:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(36,37,31,.16)}
+.category-tile{transform:translateY(12px);animation:velore-tile-enter .8s cubic-bezier(.2,.7,.2,1) both}
+.category-grid .category-tile:nth-child(2){animation-delay:90ms}.category-grid .category-tile:nth-child(3){animation-delay:180ms}.category-grid .category-tile:nth-child(4){animation-delay:270ms}
+.category-tile img{transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.category-tile:hover img{transform:scale(1.055);filter:saturate(1.08)}
+.product-card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.product-card:hover{transform:translateY(-6px)}
+.product-card img{transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.product-card:hover img{transform:scale(1.04)}
+.quick-view-backdrop,.size-guide-backdrop{animation:velore-fade-in .2s ease both}
+.quick-view-dialog,.size-guide-dialog{animation:velore-modal-enter .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes velore-hero-settle{from{transform:scale(1.1);opacity:.65}to{transform:scale(1.045);opacity:1}}
+@keyframes velore-copy-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes velore-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes velore-orbit{from{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-17deg)}to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(343deg)}}
+@keyframes velore-orbit-reverse{from{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(22deg) translateZ(25px)}to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-338deg) translateZ(25px)}}
+@keyframes velore-product-float{0%,100%{transform:translate(-50%,-50%) rotateY(-7deg) rotateX(2deg) translateY(0)}50%{transform:translate(-50%,-51%) rotateY(-4deg) rotateX(1deg) translateY(-7px)}}
+@keyframes velore-tile-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes velore-modal-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero--campaign .hero-background,.hero-copy--campaign>*,.brand-strip,.collection-orbit-disc--outer,.collection-orbit-disc--inner,.collection-orbit-card--active,.collection-orbit-product,.category-tile,.quick-view-backdrop,.size-guide-backdrop,.quick-view-dialog,.size-guide-dialog{animation:none!important}.collection-orbit-card,.collection-orbit-card img,.category-tile img,.product-card,.product-card img,.collection-orbit-categories button,.collection-orbit-actions button,.collection-orbit-actions a{transition:none!important;transform:none!important}}
