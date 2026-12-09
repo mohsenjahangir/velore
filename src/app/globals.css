@@ -341,3 +341,47 @@ body{background:var(--paper);color:var(--ink);font-family:'Manrope','DM Sans',sa
 .recently-viewed{padding:50px 0 80px}
 .recently-viewed-empty{display:none}
 @media(max-width:640px){.size-guide-dialog{padding:25px 18px}.size-guide-dialog th,.size-guide-dialog td{padding:8px 5px;font-size:9px}.cart-actions,.wishlist-actions{justify-content:flex-start;flex-wrap:wrap}.recently-viewed{padding:32px 0 55px}}
+
+
+/* 3D editorial product collection orbit */
+.collection-orbit-section{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,82px);align-items:center;padding-top:105px;padding-bottom:105px;border-bottom:1px solid var(--line)}
+.collection-orbit-intro h2{font:500 clamp(42px,5vw,66px)/.98 'Playfair Display',serif;letter-spacing:-.045em;margin:19px 0 20px}
+.collection-orbit-intro h2 em{color:#9a8060;font-weight:500}
+.collection-orbit-intro>p{max-width:390px;color:#77766f;font-size:12px;line-height:1.9}
+.collection-orbit-categories{display:flex;flex-wrap:wrap;gap:7px;margin:27px 0 30px}
+.collection-orbit-categories button{padding:9px 12px;border:1px solid #deddd6;background:transparent;color:#77766f;font-size:9px;letter-spacing:.06em;transition:background .2s,color .2s,border-color .2s}
+.collection-orbit-categories button.is-active,.collection-orbit-categories button:hover{background:#252620;border-color:#252620;color:#fff}
+.collection-orbit-categories button:focus-visible,.collection-orbit-card:focus-visible,.collection-orbit-actions button:focus-visible,.collection-orbit-actions a:focus-visible{outline:2px solid #9a8060;outline-offset:4px}
+.collection-orbit-index{display:flex;align-items:center;justify-content:space-between;max-width:310px;padding-top:15px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.14em;color:#8b8981}
+.collection-orbit-index strong{font-size:12px;color:#33342f;font-weight:500;letter-spacing:.1em}
+.collection-orbit-index i{padding:0 5px;color:#aaa69c;font-style:normal}
+.collection-orbit-showcase{min-width:0}
+.collection-orbit-stage{position:relative;isolation:isolate;min-height:475px;display:grid;place-items:center;perspective:1200px}
+.collection-orbit-stage::before{content:"";position:absolute;inset:15% 10%;border-radius:50%;background:radial-gradient(ellipse,rgba(174,158,131,.18),transparent 68%);filter:blur(18px)}
+.collection-orbit-disc{position:absolute;left:50%;top:49%;width:72%;aspect-ratio:1;border:1px solid rgba(154,128,96,.2);border-radius:50%;pointer-events:none}
+.collection-orbit-disc--outer{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-17deg);box-shadow:0 28px 55px rgba(68,58,43,.08)}
+.collection-orbit-disc--inner{width:54%;border-style:dashed;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(22deg) translateZ(25px)}
+.collection-orbit-card{position:absolute;overflow:hidden;background:#e8e5de;box-shadow:0 28px 55px rgba(38,35,29,.16);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s,box-shadow .35s}
+.collection-orbit-card img{display:block;width:100%;height:100%;object-fit:cover}
+.collection-orbit-card--active{z-index:3;width:44%;height:390px;left:50%;top:49%;transform:translate(-50%,-50%) rotateY(-7deg) rotateX(2deg);box-shadow:0 35px 65px rgba(38,35,29,.23)}
+.collection-orbit-card--active::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,rgba(25,24,21,.22))}
+.collection-orbit-card--previous,.collection-orbit-card--next{z-index:2;width:29%;height:300px;top:52%;padding:0;border:0;cursor:pointer}
+.collection-orbit-card--previous{left:9%;transform:translateY(-50%) rotateY(22deg) scale(.9);opacity:.82}
+.collection-orbit-card--next{right:9%;transform:translateY(-50%) rotateY(-22deg) scale(.9);opacity:.82}
+.collection-orbit-card--previous:hover{transform:translateY(-52%) rotateY(17deg) scale(.94);opacity:1}
+.collection-orbit-card--next:hover{transform:translateY(-52%) rotateY(-17deg) scale(.94);opacity:1}
+.collection-orbit-card--previous span,.collection-orbit-card--next span{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 12px;background:linear-gradient(transparent,rgba(20,20,18,.68));color:white;font-size:9px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collection-orbit-card-tag{position:absolute;z-index:1;left:15px;top:15px;padding:8px 10px;background:rgba(248,247,243,.94);font-size:8px;letter-spacing:.14em}
+.collection-orbit-stage-mark{position:absolute;z-index:4;right:4%;bottom:9%;font:italic 500 17px 'Playfair Display',serif;color:#827b6f;letter-spacing:.08em}
+.collection-orbit-product{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:15px 5px 0;border-top:1px solid var(--line)}
+.collection-orbit-product>div:first-child{max-width:500px}
+.collection-orbit-product h3{font:500 25px 'Playfair Display',serif;margin:9px 0 6px}
+.collection-orbit-product p{font-size:10px;line-height:1.7;color:#77766f;margin:0 0 9px}
+.collection-orbit-product>div:first-child>strong{font-size:12px;font-weight:600}
+.collection-orbit-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.collection-orbit-actions button{width:37px;height:37px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px}
+.collection-orbit-actions a{padding:12px 15px;background:#24251f;color:#fff;font-size:9px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.collection-orbit-actions a:hover{background:#8a765c}
+@media(max-width:900px){.collection-orbit-section{grid-template-columns:1fr;gap:25px;padding-top:75px;padding-bottom:75px}.collection-orbit-intro>p{max-width:550px}.collection-orbit-stage{min-height:430px}.collection-orbit-card--active{height:350px}}
+@media(max-width:640px){.collection-orbit-section{padding-top:65px;padding-bottom:65px}.collection-orbit-intro h2{font-size:47px}.collection-orbit-stage{min-height:350px;margin:0 -8px}.collection-orbit-card--active{width:48%;height:290px}.collection-orbit-card--previous,.collection-orbit-card--next{width:30%;height:220px}.collection-orbit-card--previous{left:5%}.collection-orbit-card--next{right:5%}.collection-orbit-card--previous span,.collection-orbit-card--next span{font-size:7px}.collection-orbit-product{align-items:flex-start;flex-direction:column;gap:16px}.collection-orbit-product h3{font-size:22px}.collection-orbit-actions{width:100%}.collection-orbit-actions a{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.collection-orbit-card,.collection-orbit-categories button{transition:none!important}}
