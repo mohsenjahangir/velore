@@ -75,7 +75,7 @@ export default function Home() {
               <Image src={`https://images.unsplash.com/${category.image}?auto=format&fit=crop&w=900&q=90`} alt={category.name} fill sizes="(max-width: 640px) 50vw, 25vw" />
               <span className="category-number">{category.number}</span>
               <span className="category-copy"><span className="category-title">{category.name}</span><span className="category-note">{category.note}</span></span>
-              <span className="category-number">{category.number}</span><span className="category-arrow">↗</span>
+              <span className="category-arrow">↗</span>
             </Link>
           ))}
         </div>
