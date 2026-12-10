@@ -107,6 +107,11 @@ export default function Home() {
         <ProductGrid items={products.filter((product) => product.isNew)} />
       </section>
 
+      <section className="journal-home container">
+        <div className="journal-home-image"><Image src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=88" alt="A carefully edited wardrobe in soft neutral tones" fill sizes="(max-width: 700px) 100vw, 48vw"/></div>
+        <div className="journal-home-copy"><span className="eyebrow">The VELORE journal · Issue 01</span><h2>Good style starts<br/>with a point of <em>view.</em></h2><p>Notes on personal style, materials, culture and the small choices that make a wardrobe your own.</p><Link href="/journal" className="journal-read-link">Explore the journal <span>↗</span></Link><span className="journal-home-index">READ WELL. CHOOSE THOUGHTFULLY.</span></div>
+      </section>
+
       <RecentlyViewed />
       <section className="newsletter">
         <span className="eyebrow">A little note from us</span>
