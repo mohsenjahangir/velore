@@ -19,7 +19,7 @@ export default function Header(){
  useEffect(()=>{if(!supabase)return;supabase.auth.getUser().then(({data})=>setUser(data.user));const {data}=supabase.auth.onAuthStateChange((_event,session)=>setUser(session?.user??null));return()=>data.subscription.unsubscribe();},[supabase]);
  async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase)return;setBusy(true);setMessage("");const result=mode==="signup"?await supabase.auth.signUp({email,password,options:{data:{full_name:name}}}):await supabase.auth.signInWithPassword({email,password});setBusy(false);setMessage(result.error?result.error.message:mode==="signup"&&!result.data.session?"Check your email to confirm your account.":"You're signed in.");}
  async function signOut(){if(supabase)await supabase.auth.signOut();setMessage("Signed out.");}
- const links=[["Shop","/shop"],["New arrivals","/shop?sort=new"],["Our story","/#story"]];
+ const links=[["Shop","/shop"],["New arrivals","/shop?sort=new"],["Journal","/journal"],["Our story","/#story"]];
  return <>
  <header className="header"><div className="header-inner">
   <button className="icon-btn mobile-menu" aria-label="Toggle menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
