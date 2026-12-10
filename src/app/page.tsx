@@ -9,11 +9,15 @@ import RecentlyViewed from "@/components/RecentlyViewed";
 import CollectionOrbit from "@/components/CollectionOrbit";
 
 const categories = [
-  { name: "Outerwear", number: "01", image: "photo-1539109136881-3be0616acf4b" },
-  { name: "Knitwear", number: "02", image: "photo-1576566588028-4147f3842f27" },
-  { name: "Everyday tops", number: "03", image: "photo-1596755389378-c31d21fd1273" },
-  { name: "Accessories", number: "04", image: "photo-1590874103328-eac38a683ce7" },
+  { name: "Outerwear", number: "01", image: "photo-1539109136881-3be0616acf4b", note: "Coats, jackets & layers", filter: "Outerwear" },
+  { name: "Knitwear", number: "02", image: "photo-1576566588028-4147f3842f27", note: "Soft textures, everyday warmth", filter: "Knitwear" },
+  { name: "Tops & shirts", number: "03", image: "photo-1596755389378-c31d21fd1273", note: "The foundations of a good outfit", filter: "Tops" },
+  { name: "Trousers & denim", number: "04", image: "photo-1594633312681-425c7b97ccd1", note: "Easy fits, considered details", filter: "Trousers" },
+  { name: "Bags", number: "05", image: "photo-1590874103328-eac38a683ce7", note: "Everyday carry, elevated", filter: "Accessories" },
+  { name: "Jewelry & details", number: "06", image: "photo-1617038220319-276d3cfab638", note: "The finishing touches", filter: "Accessories" },
 ];
+const gallerySlugs = ["longline-trench-coat", "textured-alpaca-cardigan", "draped-satin-blouse", "pleated-wide-leg-trouser", "structured-shoulder-bag", "sculptural-hoop-earrings"];
+const galleryProducts = gallerySlugs.map((slug) => products.find((product) => product.slug === slug)).filter((product): product is (typeof products)[number] => Boolean(product));
 
 export default function Home() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -67,11 +71,26 @@ export default function Home() {
         </div>
         <div className="category-grid category-grid--editorial">
           {categories.map((category) => (
-            <Link className="category-tile" key={category.name} href={`/shop?category=${category.name === "Everyday tops" ? "Tops" : category.name}`}>
+            <Link className="category-tile" key={category.name} href={`/shop?category=${category.filter}`}>
               <Image src={`https://images.unsplash.com/${category.image}?auto=format&fit=crop&w=900&q=90`} alt={category.name} fill sizes="(max-width: 640px) 50vw, 25vw" />
               <span className="category-number">{category.number}</span>
-              <span className="category-title">{category.name}</span>
-              <span className="category-arrow">↗</span>
+              <span className="category-copy"><span className="category-title">{category.name}</span><span className="category-note">{category.note}</span></span>
+              <span className="category-number">{category.number}</span><span className="category-arrow">↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section container gallery-section">
+        <div className="section-head">
+          <div><span className="eyebrow">A closer look at the collection</span><h2>The VELORE gallery.</h2></div>
+          <Link href="/shop" className="text-link">Shop the full collection <span>↗</span></Link>
+        </div>
+        <div className="gallery-grid">
+          {galleryProducts.map((product, index) => (
+            <Link className={`gallery-card gallery-card--${index + 1}`} href={`/products/${product.slug}`} key={product.id}>
+              <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 33vw" />
+              <span className="gallery-card-overlay"><span>{product.category}</span><strong>{product.name}</strong><i>Explore ↗</i></span>
             </Link>
           ))}
         </div>
