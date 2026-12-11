@@ -480,3 +480,22 @@ body{background:var(--paper);color:var(--ink);font-family:'Manrope','DM Sans',sa
 @media(max-width:900px){.style-finder{grid-template-columns:1fr}.style-finder-copy{max-width:620px}.lookbook-grid{gap:12px}.lookbook-card-copy h3{font-size:16px}}
 @media(max-width:640px){.style-finder{padding-top:48px;padding-bottom:48px}.style-results{padding:13px}.style-product-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.lookbook-section{padding-top:52px;padding-bottom:60px}.lookbook-grid{grid-template-columns:1fr;gap:28px}.lookbook-cover{aspect-ratio:1.05}.lookbook-card-copy h3{font-size:20px}.lookbook-caption{display:none}.quick-view-panel{grid-template-columns:1fr;max-height:92vh}.quick-view-image{min-height:300px;aspect-ratio:1.2}.quick-view-copy{padding:24px}.quick-view-copy p{margin:14px 0}}
 @media(prefers-reduced-motion:reduce){.style-options button,.style-product-image img,.lookbook-cover img{transition:none}}
+
+
+/* Global product search in the VELORE header */
+.header-inner{gap:clamp(12px,2vw,28px)}
+.header-search{display:flex;align-items:center;gap:9px;flex:1;max-width:330px;min-width:190px;border-bottom:1px solid #cfcac0;padding:7px 0;color:#77736b}
+.header-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px}
+.header-search input::placeholder{color:#99958c}
+.header-search button{border:0;background:transparent;color:var(--ink);font-size:9px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding:5px 0 5px 7px}
+.header-search:focus-within{border-color:var(--ink)}
+@media(max-width:900px){.header-inner{gap:14px}.nav{gap:18px;margin-left:12px}.header-search{max-width:240px;min-width:150px}.header-actions{gap:12px}}
+@media(max-width:640px){
+ .header{height:auto;min-height:64px}
+ .header-inner{width:calc(100% - 28px);height:auto;min-height:64px;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:58px auto;column-gap:12px;row-gap:0;padding-bottom:9px}
+ .mobile-menu{grid-column:1;grid-row:1}
+ .wordmark{grid-column:2;grid-row:1;justify-self:start}
+ .header-actions{grid-column:3;grid-row:1}
+ .header-search{grid-column:1/-1;grid-row:2;width:100%;max-width:none;min-width:0;background:#f1efe9;padding:9px 11px;border:1px solid var(--line)}
+ .nav{top:58px}
+}
