@@ -7,6 +7,7 @@ import ProductGrid from "@/components/ProductGrid";
 import { products } from "@/data/products";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import CollectionOrbit from "@/components/CollectionOrbit";
+import HomeDiscovery from "@/components/HomeDiscovery";
 
 const categories = [
   { name: "Outerwear", number: "01", image: "photo-1539109136881-3be0616acf4b", note: "Coats, jackets & layers", filter: "Outerwear" },
@@ -95,6 +96,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <HomeDiscovery products={products} />
 
       <section className="section container featured-section">
         <div className="section-head">
