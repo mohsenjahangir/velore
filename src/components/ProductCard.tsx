@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, X, ArrowUpRight, ShoppingBag } from "lucide-react";
+import { Heart, X, ArrowUpRight, ShoppingBag, ZoomIn } from "lucide-react";
 import type { Product } from "@/types";
 import { useStore } from "@/store/useStore";
 
@@ -18,7 +18,8 @@ export default function ProductCard({ product }: { product: Product }) {
  return <>
   <article className="product-card">
    <div className="product-image">
-    <Link href={`/products/${product.slug}`} aria-label={`View ${product.name}`}><Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"/></Link>
+    <Link className="product-image-link" href={`/products/${product.slug}`} aria-label={`View ${product.name}`}><Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"/></Link>
+    <span className="image-zoom-hint" aria-hidden="true"><ZoomIn size={13}/> Discover the details</span>
     {product.isNew&&<span className="tag">NEW</span>}
     <button className={`heart-btn ${saved?"active":""}`} onClick={()=>toggle(product.id)} aria-label={saved?"Remove from wishlist":"Add to wishlist"}><Heart size={18} fill={saved?"currentColor":"none"}/></button>
     <button type="button" className="quick-view-trigger" onClick={()=>{setAdded(false);setQuickOpen(true)}}><span>Quick view</span><ArrowUpRight size={14}/></button>
