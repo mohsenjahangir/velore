@@ -1,16 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types";
 
 export default function CapsulePlanner({ products }: { products: Product[] }) {
   const available = useMemo(() => products.filter((product) => product.stock > 0).slice(0, 12), [products]);
-  const [selected, setSelected] = useState<string[]>(() => {
-    try { const value = JSON.parse(localStorage.getItem("velore:capsule:v1") || "[]"); return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : []; }
-    catch { return []; }
-  });
+  const [selected, setSelected] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      const value: unknown = JSON.parse(localStorage.getItem("velore:capsule:v1") || "[]");
+      if (Array.isArray(value)) setSelected(value.filter((id): id is string => typeof id === "string"));
+    } catch { /* Start with an empty capsule when storage is unavailable. */ }
+  }, []);
   const [budget, setBudget] = useState(900);
   const total = available.filter((product) => selected.includes(product.id)).reduce((sum, product) => sum + product.price, 0);
   const remaining = budget - total;
