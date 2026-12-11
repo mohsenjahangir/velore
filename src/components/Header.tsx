@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { Menu, X, ShoppingBag, Heart, UserRound } from "lucide-react";
+import { Menu, X, ShoppingBag, Heart, UserRound, Search } from "lucide-react";
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { useStore } from "@/store/useStore";
 let authClient: SupabaseClient | null = null;
@@ -25,6 +25,11 @@ export default function Header(){
   <button className="icon-btn mobile-menu" aria-label="Toggle menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
   <Link href="/" className="wordmark">VELORE<span>.</span></Link>
   <nav className={`nav ${open?"nav-open":""}`}>{links.map(([t,h])=><Link key={t} href={h} onClick={()=>setOpen(false)}>{t}</Link>)}</nav>
+  <form className="header-search" action="/shop" method="get" role="search" aria-label="Search VELORE products">
+   <Search size={16} aria-hidden="true"/>
+   <input type="search" name="q" placeholder="Search the collection…" aria-label="Search products by name or category"/>
+   <button type="submit">Search</button>
+  </form>
   <div className="header-actions"><Link aria-label="Wishlist" href="/wishlist" className="icon-btn"><Heart/><i>{wishlist.length}</i></Link><button aria-label="Account" onClick={()=>setAccountOpen(true)} className="icon-btn"><UserRound/></button><Link aria-label="Shopping bag" href="/cart" className="icon-btn bag"><ShoppingBag/><i>{count}</i></Link></div>
  </div></header>
  {accountOpen&&<div role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setAccountOpen(false)}} style={{position:"fixed",inset:0,zIndex:1000,background:"rgba(20,19,17,.55)",display:"grid",placeItems:"center",padding:18}}>
