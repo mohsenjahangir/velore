@@ -423,3 +423,60 @@ body{background:var(--paper);color:var(--ink);font-family:'Manrope','DM Sans',sa
 .gallery-card--1,.gallery-card--2,.gallery-card--3,.gallery-card--4,.gallery-card--5,.gallery-card--6{grid-column:auto;grid-row:auto;display:block}
 @media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,230px)}}
 @media(max-width:640px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,175px)}}
+
+
+/* Homepage discovery: style finder, shoppable edits and product quick view */
+.home-discovery{padding:10px 0 30px}
+.style-finder{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,70px);align-items:center;padding-top:68px;padding-bottom:72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.style-finder-copy h2{font:500 clamp(32px,4vw,48px)/1.08 'Playfair Display',serif;letter-spacing:-.025em;margin:13px 0}
+.style-finder-copy h2 em{color:#a58d6d}
+.style-finder-copy>p{max-width:380px;color:var(--muted);font-size:12px;line-height:1.8}
+.style-options{display:flex;flex-direction:column;margin-top:24px;border-top:1px solid var(--line)}
+.style-options button{display:flex;justify-content:space-between;align-items:center;padding:13px 3px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:#77736b;font-size:12px;transition:color .2s,padding .2s}
+.style-options button span{font-size:17px}
+.style-options button:hover,.style-options button.is-active{color:var(--ink);padding-left:10px}
+.style-options button.is-active{font-weight:700}
+.style-note{min-height:20px!important;margin-top:14px!important;font-size:10px!important;color:#9b8a70!important}
+.style-results{min-width:0;background:#efede7;padding:22px}
+.style-results-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px;font-size:9px;letter-spacing:.13em;color:#827b6e}
+.style-results-head a{color:var(--ink);font-size:10px;letter-spacing:0;border-bottom:1px solid;padding-bottom:3px}
+.style-product-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.style-product{min-width:0}
+.style-product-image{position:relative;display:block;width:100%;aspect-ratio:.78;border:0;padding:0;overflow:hidden;background:#e4dfd5;text-align:left}
+.style-product-image img{object-fit:cover;transition:transform .35s}
+.style-product-image:hover img{transform:scale(1.05)}
+.style-product-image>span{position:absolute;left:8px;bottom:8px;padding:7px 9px;background:rgba(247,246,242,.94);color:var(--ink);font-size:9px}
+.style-product strong{display:block;margin-top:9px;font-size:10px;line-height:1.4}
+.style-product small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.lookbook-section{padding-top:72px;padding-bottom:88px}
+.lookbook-caption{font-size:9px;letter-spacing:.13em;color:var(--muted)}
+.lookbook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lookbook-card{min-width:0}
+.lookbook-cover{display:block;position:relative;aspect-ratio:.92;overflow:hidden;background:#e9e4da}
+.lookbook-cover img{object-fit:cover;transition:transform .55s}
+.lookbook-cover:hover img{transform:scale(1.045)}
+.lookbook-cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.24))}
+.lookbook-cover>span{position:absolute;z-index:1;left:16px;top:16px;color:white;font-size:9px;letter-spacing:.14em;text-shadow:0 1px 8px #0006}
+.lookbook-cover>b{position:absolute;z-index:1;right:15px;bottom:13px;color:white;font-size:20px;font-weight:400}
+.lookbook-card-copy{display:flex;justify-content:space-between;align-items:start;gap:8px;padding:15px 0 11px}
+.lookbook-card-copy h3{font:500 19px 'Playfair Display',serif;margin:0 0 5px}
+.lookbook-card-copy p{font-size:10px;color:var(--muted);margin:0}
+.lookbook-card-copy>span{font-size:8px;letter-spacing:.1em;color:var(--muted);white-space:nowrap;padding-top:5px}
+.lookbook-items{border-top:1px solid var(--line)}
+.lookbook-items a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:10px;color:#68665f}
+.lookbook-items a:hover{color:var(--ink)}
+.lookbook-items a span{color:var(--muted);white-space:nowrap}
+.quick-view-backdrop{position:fixed;inset:0;z-index:100;background:rgba(25,24,21,.58);backdrop-filter:blur(8px);display:grid;place-items:center;padding:22px}
+.quick-view-panel{position:relative;display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--paper);box-shadow:0 28px 90px #0004}
+.quick-view-close{position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(247,246,242,.92);font-size:23px}
+.quick-view-image{position:relative;min-height:440px;background:#e9e4da}
+.quick-view-image img{object-fit:cover}
+.quick-view-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,5vw,48px)}
+.quick-view-copy h2{font:500 clamp(28px,4vw,38px)/1.1 'Playfair Display',serif;margin:12px 0}
+.quick-view-copy>strong{font-size:15px;font-weight:500}
+.quick-view-copy p{font-size:12px;line-height:1.8;color:var(--muted);margin:22px 0}
+.quick-view-stock{font-size:10px;color:#7a8a72;margin-bottom:22px}
+.quick-view-copy .button{margin-top:0}
+@media(max-width:900px){.style-finder{grid-template-columns:1fr}.style-finder-copy{max-width:620px}.lookbook-grid{gap:12px}.lookbook-card-copy h3{font-size:16px}}
+@media(max-width:640px){.style-finder{padding-top:48px;padding-bottom:48px}.style-results{padding:13px}.style-product-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.lookbook-section{padding-top:52px;padding-bottom:60px}.lookbook-grid{grid-template-columns:1fr;gap:28px}.lookbook-cover{aspect-ratio:1.05}.lookbook-card-copy h3{font-size:20px}.lookbook-caption{display:none}.quick-view-panel{grid-template-columns:1fr;max-height:92vh}.quick-view-image{min-height:300px;aspect-ratio:1.2}.quick-view-copy{padding:24px}.quick-view-copy p{margin:14px 0}}
+@media(prefers-reduced-motion:reduce){.style-options button,.style-product-image img,.lookbook-cover img{transition:none}}
