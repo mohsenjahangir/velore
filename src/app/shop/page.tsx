@@ -10,7 +10,7 @@ import { categories } from "@/data/products";
 
 function ShopContent() {
     const params = useSearchParams();
-    const [query, setQuery] = useState("");
+    const [query, setQuery] = useState(params.get("q") || "");
     const [category, setCategory] = useState(params.get("category") || "All");
     const [sort, setSort] = useState(params.get("sort") === "new" ? "new" : "popular");
     const [inStock, setInStock] = useState(false);
@@ -24,7 +24,9 @@ function ShopContent() {
     const shown = useMemo(() => data
         .filter((product) =>
             (category === "All" || product.category === category) &&
-            product.name.toLowerCase().includes(query.trim().toLowerCase()) &&
+            [product.name, product.category, product.description, ...product.colors].some((field) =>
+                (field || "").toLowerCase().includes(query.trim().toLowerCase())
+            ) &&
             product.price <= max &&
             (!inStock || product.stock > 0)
         )
@@ -72,7 +74,7 @@ function ShopContent() {
                 </aside>
                 <section aria-label="Product collection">
                     <div className="filter-toolbar">
-                        <input className="field search-field" placeholder="Search pieces..." value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search products" />
+                        <input className="field search-field" placeholder="Search pieces, categories, colours..." value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search products by name, category, description or colour" />
                         <select className="select" value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort products">
                             <option value="popular">Most popular</option><option value="new">New arrivals</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option>
                         </select>
