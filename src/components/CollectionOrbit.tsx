@@ -30,15 +30,15 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
       </div>
       <div className="collection-orbit-showcase">
         <div className="collection-orbit-stage" aria-label="Featured product">
-          <div className="collection-orbit-card collection-orbit-card--active">
-            <Image src={active.image} alt={active.name} fill sizes="(max-width: 700px) 76vw, 34vw" priority />
+          <div className="collection-orbit-card collection-orbit-card--active" key={active.id}>
+            <Image src={active.image} alt={active.name} fill sizes="(max-width: 700px) 70vw, 34vw" priority={activeIndex === 0} />
             <span className="collection-orbit-card-tag">{active.isNew ? "NEW ARRIVAL" : active.isBestSeller ? "BESTSELLER" : "THE EDIT"}</span>
           </div>
           <button className="collection-orbit-nav collection-orbit-nav--prev" type="button" onClick={() => move(-1)} disabled={items.length < 2} aria-label="Previous piece">←</button>
           <button className="collection-orbit-nav collection-orbit-nav--next" type="button" onClick={() => move(1)} disabled={items.length < 2} aria-label="Next piece">→</button>
         </div>
         <div className="collection-orbit-product" aria-live="polite">
-          <div>
+          <div className="collection-orbit-product-copy">
             <span className="eyebrow">{active.category} / {active.colors.length} COLOR OPTIONS</span>
             <h3>{active.name}</h3>
             <p>{active.description}</p>
