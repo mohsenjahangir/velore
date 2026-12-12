@@ -42,7 +42,7 @@ export default function Home() {
       <section className="hero hero--campaign">
         <Image
           className="hero-background"
-          src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2400&q=95"
+          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=88"
           alt="VELORE contemporary fashion campaign"
           fill
           priority
