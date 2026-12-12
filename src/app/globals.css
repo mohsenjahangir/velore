@@ -605,3 +605,54 @@ body{background:var(--paper);color:var(--ink);font-family:'Manrope','DM Sans',sa
 @media(prefers-reduced-motion:reduce){
   .product-image .product-image-link img,.cart-item .cart-product-image,.image-zoom-hint,.product-image::before{transition:none}
 }
+
+
+/* Final homepage hero proportions — keep the campaign image editorial, not overwhelming. */
+.hero--campaign{
+  height:clamp(420px,58svh,520px)!important;
+  min-height:420px!important;
+  max-height:520px!important;
+}
+.hero--campaign .hero-background{
+  object-position:center 30%;
+}
+.hero-copy--campaign{
+  padding-top:42px!important;
+  padding-bottom:42px!important;
+}
+.hero-copy--campaign h1{
+  font-size:clamp(58px,6.8vw,92px)!important;
+  line-height:.98;
+  margin:20px 0 17px!important;
+}
+.hero-copy--campaign p{
+  max-width:320px;
+  font-size:12px;
+  line-height:1.7;
+}
+.hero-copy--campaign .hero-note{margin-top:24px!important}
+@media(max-width:900px){
+  .hero--campaign{
+    height:clamp(400px,54svh,470px)!important;
+    min-height:400px!important;
+    max-height:470px!important;
+  }
+  .hero-copy--campaign h1{font-size:clamp(56px,8vw,76px)!important}
+}
+@media(max-width:640px){
+  .hero--campaign{
+    height:410px!important;
+    min-height:410px!important;
+    max-height:410px!important;
+  }
+  .hero--campaign .hero-background{object-position:58% 24%}
+  .hero-copy--campaign{padding:38px 24px 54px!important}
+  .hero-copy--campaign h1{
+    font-size:clamp(54px,13.5vw,70px)!important;
+    line-height:.96;
+    margin:18px 0!important;
+  }
+  .hero-copy--campaign p{max-width:270px;font-size:11px}
+  .hero-copy--campaign .hero-note{margin-top:22px!important}
+  .hero-pagination{bottom:16px!important;right:18px!important}
+}
