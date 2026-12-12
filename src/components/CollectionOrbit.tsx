@@ -7,7 +7,7 @@ import type { Product } from "@/types";
 
 export default function CollectionOrbit({ products }: { products: Product[] }) {
   const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((p) => p.category)))], [products]);
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState("Outerwear");
   const [index, setIndex] = useState(0);
   const items = useMemo(() => category === "All" ? products : products.filter((p) => p.category === category), [category, products]);
   const activeIndex = items.length ? index % items.length : 0;
