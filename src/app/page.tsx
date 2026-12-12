@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <>
       <div className="announcement-bar">
-        <span>COMPLIMENTARY SHIPPING ON ORDERS OVER $200</span>
+        <span>COMPLIMENTARY SHIPPING ON ORDERS OVER $300</span>
         <span>THE NEW STANDARD OF EVERYDAY</span>
       </div>
 
