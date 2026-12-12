@@ -8,12 +8,12 @@ import CollectionOrbit from "@/components/CollectionOrbit";
 import { products } from "@/data/products";
 
 const categories = [
-  { name: "Outerwear", number: "01", image: "photo-1539109136881-3be0616acf4b", note: "Coats, jackets & layers", filter: "Outerwear" },
-  { name: "Knitwear", number: "02", image: "photo-1576566588028-4147f3842f27", note: "Soft textures, everyday warmth", filter: "Knitwear" },
-  { name: "Tops & shirts", number: "03", image: "photo-1596755389378-c31d21fd1273", note: "The foundations of a good outfit", filter: "Tops" },
-  { name: "Trousers & denim", number: "04", image: "photo-1594633312681-425c7b97ccd1", note: "Easy fits, considered details", filter: "Trousers" },
-  { name: "Bags", number: "05", image: "photo-1590874103328-eac38a683ce7", note: "Everyday carry, elevated", filter: "Accessories" },
-  { name: "Jewelry & details", number: "06", image: "photo-1617038220319-276d3cfab638", note: "The finishing touches", filter: "Accessories" },
+  { name: "Outerwear", number: "01", image: "photo-1539109136881-3be0616acf4b", note: "Layers with presence", filter: "Outerwear" },
+  { name: "Knitwear", number: "02", image: "photo-1576566588028-4147f3842f27", note: "Softness, considered", filter: "Knitwear" },
+  { name: "Tops & shirts", number: "03", image: "photo-1596755389378-c31d21fd1273", note: "Everyday foundations", filter: "Tops" },
+  { name: "Trousers & denim", number: "04", image: "photo-1594633312681-425c7b97ccd1", note: "A better fit, every day", filter: "Trousers" },
+  { name: "Bags", number: "05", image: "photo-1590874103328-eac38a683ce7", note: "Made to go places", filter: "Accessories" },
+  { name: "Jewelry & details", number: "06", image: "photo-1617038220319-276d3cfab638", note: "The finishing touch", filter: "Accessories" },
 ];
 
 export default function Home() {
@@ -29,37 +29,31 @@ export default function Home() {
 
   return (
     <>
-      <div className="announcement-bar">
-        <span>COMPLIMENTARY SHIPPING ON ORDERS OVER $300</span>
-        <span>THE NEW STANDARD OF EVERYDAY</span>
-      </div>
+      <div className="announcement-bar"><span>COMPLIMENTARY SHIPPING ON ORDERS OVER $300</span><span>THE NEW STANDARD OF EVERYDAY</span></div>
 
       <section className="hero hero--campaign" aria-labelledby="home-hero-title">
         <div className="hero-copy hero-copy--campaign">
           <span className="eyebrow hero-index">THE VELORE POINT OF VIEW / 2026</span>
-          <h1 id="home-hero-title" className="serif">Wear what<br/>moves <em>you.</em></h1>
-          <p>Thoughtful pieces. Beautiful proportions. A wardrobe that feels like you — today, tomorrow, always.</p>
-          <Link href="/shop" className="button button--campaign">Discover the collection <span>↗</span></Link>
-          <span className="hero-note">CONSIDERED DESIGN. EVERYDAY CONFIDENCE.</span>
+          <h1 id="home-hero-title" className="serif">Less, but<br/><em>better.</em></h1>
+          <p>Thoughtful pieces. Beautiful proportions. A wardrobe designed to feel like you — every day.</p>
+          <Link href="/shop" className="button button--campaign">Explore the collection <span>↗</span></Link>
+          <span className="hero-note">CONSIDERED DESIGN · EVERYDAY CONFIDENCE</span>
         </div>
         <div className="hero-visual">
           <Image
             className="hero-background"
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=88"
-            alt="Contemporary women's fashion campaign"
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=90"
+            alt="Editorial fashion campaign featuring a contemporary street-style look"
             fill
             priority
-            sizes="(max-width: 700px) 100vw, 56vw"
+            sizes="(max-width: 700px) 100vw, (max-width: 1100px) 58vw, 60vw"
           />
           <span className="hero-visual-caption">THE NEW SEASON / VELORE</span>
+          <span className="hero-visual-index">01 — 06</span>
         </div>
       </section>
 
-      <div className="brand-strip" aria-label="VELORE values">
-        <span>LESS, BUT BETTER</span><b>✳</b><span>MADE TO BE LIVED IN</span><b>✳</b><span>STYLE WITHOUT THE NOISE</span>
-      </div>
-
-      <CollectionOrbit products={products} />
+      <CollectionOrbit products={products}/>
 
       <section className="section container category-section">
         <div className="section-head">
@@ -69,7 +63,7 @@ export default function Home() {
         <div className="category-grid--editorial">
           {categories.map((category) => (
             <Link className="category-tile" key={category.name} href={`/shop?category=${category.filter}`}>
-              <Image src={`https://images.unsplash.com/${category.image}?auto=format&fit=crop&w=900&q=88`} alt={category.name} fill sizes="(max-width: 700px) 50vw, 33vw" />
+              <Image src={`https://images.unsplash.com/${category.image}?auto=format&fit=crop&w=900&q=88`} alt={category.name} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 30vw"/>
               <span className="category-number">{category.number}</span>
               <span className="category-copy"><span className="category-title">{category.name}</span><span className="category-note">{category.note}</span></span>
               <span className="category-arrow">↗</span>
@@ -81,14 +75,14 @@ export default function Home() {
       <section className="section container featured-section">
         <div className="section-head">
           <div><span className="eyebrow">The pieces worth keeping</span><h2>Quietly iconic.</h2></div>
-          <Link href="/shop" className="text-link">Shop bestsellers <span>↗</span></Link>
+          <Link href="/shop" className="text-link">Shop the collection <span>↗</span></Link>
         </div>
-        <ProductGrid items={products.filter((product) => product.isBestSeller).slice(0, 4)} />
+        <ProductGrid items={products.filter((product) => product.isBestSeller).slice(0, 4)}/>
       </section>
 
       <section className="manifesto" id="story">
         <div className="manifesto-image">
-          <Image src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=88" alt="Friends in effortless contemporary style" fill sizes="(max-width: 700px) 100vw, 50vw" />
+          <Image src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=88" alt="Friends sharing an everyday fashion moment" fill sizes="(max-width: 700px) 100vw, 50vw"/>
           <span>THE EVERYDAY, REIMAGINED</span>
         </div>
         <div className="manifesto-copy">
@@ -98,14 +92,6 @@ export default function Home() {
           <Link href="/shop" className="manifesto-link">A closer look at VELORE <span>↗</span></Link>
           <span className="manifesto-index">02 — THE WAY WE SEE IT</span>
         </div>
-      </section>
-
-      <section className="section container new-section">
-        <div className="section-head">
-          <div><span className="eyebrow">Fresh into your rotation</span><h2>New, not ordinary.</h2></div>
-          <Link href="/shop?sort=new" className="text-link">Discover new arrivals <span>↗</span></Link>
-        </div>
-        <ProductGrid items={products.filter((product) => product.isNew).slice(0, 4)} />
       </section>
 
       <section className="journal-home container">
@@ -126,7 +112,7 @@ export default function Home() {
         <h2>Make room for good things.</h2>
         <p>First looks, new collections and considered inspiration. Nothing more, nothing less.</p>
         <form className="newsletter-form" onSubmit={handleNewsletter}>
-          <input name="email" type="email" placeholder="Your email address" value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} required aria-label="Email address" />
+          <input name="email" type="email" placeholder="Your email address" value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} required aria-label="Email address"/>
           <button type="submit">Join the list <span>↗</span></button>
         </form>
         {newsletterMessage && <p className="newsletter-feedback" role="status">{newsletterMessage}</p>}
