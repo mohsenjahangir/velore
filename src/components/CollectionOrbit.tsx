@@ -3,49 +3,68 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Product } from "@/types";
 
 export default function CollectionOrbit({ products }: { products: Product[] }) {
-  const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((p) => p.category)))], [products]);
-  const [category, setCategory] = useState("Outerwear");
+  const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((product) => product.category)))], [products]);
+  const [category, setCategory] = useState("All");
   const [index, setIndex] = useState(0);
-  const items = useMemo(() => category === "All" ? products : products.filter((p) => p.category === category), [category, products]);
-  const activeIndex = items.length ? index % items.length : 0;
-  const active = items[activeIndex];
-  const move = (direction: -1 | 1) => setIndex((value) => (value + direction + items.length) % items.length);
-  const choose = (value: string) => { setCategory(value); setIndex(0); };
+  const items = useMemo(
+    () => category === "All" ? products : products.filter((product) => product.category === category),
+    [category, products]
+  );
+  const visible = Array.from({ length: Math.min(4, items.length) }, (_, offset) => items[(index + offset) % items.length]);
 
-  if (!active) return null;
+  function chooseCategory(value: string) {
+    setCategory(value);
+    setIndex(0);
+  }
+
+  function move(direction: -1 | 1) {
+    setIndex((current) => (current + direction + items.length) % items.length);
+  }
+
+  if (!items.length) return null;
 
   return (
-    <section className="collection-orbit-section container" aria-labelledby="collection-orbit-title">
-      <div className="collection-orbit-intro">
-        <span className="eyebrow">THE COLLECTION / THE VELORE EDIT</span>
-        <h2 id="collection-orbit-title">A closer look<br/><em>at the details.</em></h2>
-        <p>Explore considered silhouettes, tactile fabrics and the pieces that make everyday dressing feel effortless.</p>
-        <div className="collection-orbit-categories" aria-label="Filter collection by category">
-          {categories.map((item) => <button key={item} type="button" className={category === item ? "is-active" : ""} aria-pressed={category === item} onClick={() => choose(item)}>{item}</button>)}
+    <section className="collection-edit container" aria-labelledby="collection-edit-title">
+      <div className="collection-edit-top">
+        <div className="collection-edit-heading">
+          <span className="eyebrow">THE VELORE EDIT / 01—30</span>
+          <h2 id="collection-edit-title">Pieces to <em>keep.</em></h2>
+          <p>Considered shapes, beautiful textures and the pieces you'll reach for again.</p>
         </div>
-        <div className="collection-orbit-index"><span>CURATED PIECES</span><strong>{String(activeIndex + 1).padStart(2,"0")} <i>/</i> {String(items.length).padStart(2,"0")}</strong></div>
+        <div className="collection-edit-controls">
+          <div className="collection-edit-filters" aria-label="Filter featured pieces">
+            {categories.map((item) => (
+              <button key={item} type="button" className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => chooseCategory(item)}>
+                {item}
+              </button>
+            ))}
+          </div>
+          <div className="collection-edit-arrows">
+            <button type="button" onClick={() => move(-1)} aria-label="Previous pieces"><ArrowLeft size={16}/></button>
+            <span>{String(index + 1).padStart(2, "0")} <i>/</i> {String(items.length).padStart(2, "0")}</span>
+            <button type="button" onClick={() => move(1)} aria-label="Next pieces"><ArrowRight size={16}/></button>
+          </div>
+        </div>
       </div>
-      <div className="collection-orbit-showcase">
-        <div className="collection-orbit-stage" aria-label="Featured product">
-          <div className="collection-orbit-card collection-orbit-card--active" key={active.id}>
-            <Image src={active.image} alt={active.name} fill sizes="(max-width: 700px) 70vw, 34vw" priority={activeIndex === 0} />
-            <span className="collection-orbit-card-tag">{active.isNew ? "NEW ARRIVAL" : active.isBestSeller ? "BESTSELLER" : "THE EDIT"}</span>
-          </div>
-          <button className="collection-orbit-nav collection-orbit-nav--prev" type="button" onClick={() => move(-1)} disabled={items.length < 2} aria-label="Previous piece">←</button>
-          <button className="collection-orbit-nav collection-orbit-nav--next" type="button" onClick={() => move(1)} disabled={items.length < 2} aria-label="Next piece">→</button>
-        </div>
-        <div className="collection-orbit-product" aria-live="polite">
-          <div className="collection-orbit-product-copy">
-            <span className="eyebrow">{active.category} / {active.colors.length} COLOR OPTIONS</span>
-            <h3>{active.name}</h3>
-            <p>{active.description}</p>
-            <strong>${active.price.toLocaleString("en-US")}</strong>
-          </div>
-          <Link href={`/products/${active.slug}`} className="collection-orbit-view">View piece ↗</Link>
-        </div>
+
+      <div className="collection-edit-grid" aria-live="polite">
+        {visible.map((product, position) => (
+          <article className="collection-edit-card" key={product.id}>
+            <Link href={`/products/${product.slug}`} className="collection-edit-image" aria-label={`View ${product.name}`}>
+              <Image src={product.image} alt={product.name} fill sizes="(max-width: 700px) 48vw, (max-width: 1100px) 30vw, 23vw" priority={position === 0 && index === 0}/>
+              <span className="collection-edit-count">{String(((index + position) % items.length) + 1).padStart(2, "0")}</span>
+              <span className="collection-edit-view">Discover piece <ArrowRight size={14}/></span>
+            </Link>
+            <div className="collection-edit-meta">
+              <div><span>{product.category}</span><Link href={`/products/${product.slug}`}>{product.name}</Link></div>
+              <strong>${product.price.toLocaleString("en-US")}</strong>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
