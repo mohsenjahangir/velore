@@ -33,7 +33,7 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
         <div className="collection-edit-heading">
           <span className="eyebrow">THE VELORE EDIT / 01—30</span>
           <h2 id="collection-edit-title">Pieces to <em>keep.</em></h2>
-          <p>Considered shapes, beautiful textures and the pieces you'll reach for again.</p>
+          <p>Considered shapes, beautiful textures and the pieces you&apos;ll reach for again.</p>
         </div>
         <div className="collection-edit-controls">
           <div className="collection-edit-filters" aria-label="Filter featured pieces">

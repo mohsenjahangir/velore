@@ -1,29 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types";
+import { parseStringArray, useLocalStorage } from "@/hooks/useLocalStorage";
+
+const CAPSULE_KEY = "velore:capsule:v1";
+const EMPTY: string[] = [];
 
 export default function CapsulePlanner({ products }: { products: Product[] }) {
   const available = useMemo(() => products.filter((product) => product.stock > 0).slice(0, 12), [products]);
-  const [selected, setSelected] = useState<string[]>([]);
-  useEffect(() => {
-    try {
-      const value: unknown = JSON.parse(localStorage.getItem("velore:capsule:v1") || "[]");
-      if (Array.isArray(value)) setSelected(value.filter((id): id is string => typeof id === "string"));
-    } catch { /* Start with an empty capsule when storage is unavailable. */ }
-  }, []);
+  const [selected, setSelected] = useLocalStorage<string[]>(CAPSULE_KEY, EMPTY, (raw) => parseStringArray(raw));
   const [budget, setBudget] = useState(900);
   const total = available.filter((product) => selected.includes(product.id)).reduce((sum, product) => sum + product.price, 0);
   const remaining = budget - total;
-  const toggle = (id: string) => {
-    setSelected((current) => {
-      const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
-      try { localStorage.setItem("velore:capsule:v1", JSON.stringify(next)); } catch { /* Session-only fallback. */ }
-      return next;
-    });
-  };
+  const toggle = (id: string) => setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
 
   return <section className="capsule-planner" aria-labelledby="capsule-title">
     <div className="capsule-intro">
@@ -34,7 +26,7 @@ export default function CapsulePlanner({ products }: { products: Product[] }) {
       <div className="capsule-progress" role="progressbar" aria-label="Capsule budget used" aria-valuenow={Math.min(100, Math.round(total / budget * 100))} aria-valuemin={0} aria-valuemax={100}><span style={{ width: Math.min(100, total / budget * 100) + "%" }}/></div>
       <div className="capsule-totals"><span>{selected.length} pieces selected</span><strong className={remaining < 0 ? "over-budget" : ""}>$ {total.toFixed(2)} <small>/ $ {budget.toFixed(2)}</small></strong></div>
       <p className={remaining < 0 ? "capsule-warning" : "capsule-remaining"}>{remaining >= 0 ? "$" + remaining.toFixed(2) + " left in your budget." : "$" + Math.abs(remaining).toFixed(2) + " over budget. Remove a piece or raise your limit."}</p>
-      <button type="button" className="capsule-reset" onClick={() => { setSelected([]); try { localStorage.removeItem("velore:capsule:v1"); } catch { /* Ignore storage errors. */ } }}>Reset capsule</button>
+      <button type="button" className="capsule-reset" onClick={() => setSelected([])}>Reset capsule</button>
     </div>
     <div className="capsule-items">
       {available.map((product) => <article className={selected.includes(product.id) ? "capsule-item is-selected" : "capsule-item"} key={product.id}>

@@ -87,7 +87,7 @@ export default function Home() {
         </div>
         <div className="manifesto-copy">
           <span className="eyebrow">Our philosophy</span>
-          <h2>Style is not<br/>about more.<br/><em>It's about you.</em></h2>
+          <h2>Style is not<br/>about more.<br/><em>It&apos;s about you.</em></h2>
           <p>We make room for the pieces that earn their place. Considered silhouettes, lasting materials and details that feel right — not just for a moment, but for the everyday.</p>
           <Link href="/shop" className="manifesto-link">A closer look at VELORE <span>↗</span></Link>
           <span className="manifesto-index">02 — THE WAY WE SEE IT</span>

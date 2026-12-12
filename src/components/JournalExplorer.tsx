@@ -1,41 +1,21 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Bookmark, Search, ArrowUpRight, Clock3 } from "lucide-react";
 import { journalCategories, journalStories } from "@/data/journal";
+import { parseStringArray, useLocalStorage } from "@/hooks/useLocalStorage";
 
 const STORAGE_KEY = "velore-journal-saved-v1";
+const EMPTY_SAVED: string[] = [];
+const validSlugs: ReadonlySet<string> = new Set(journalStories.map((story) => story.slug));
+const parseSaved = (raw: unknown) => parseStringArray(raw, validSlugs);
 
 export default function JournalExplorer() {
   const [category, setCategory] = useState<(typeof journalCategories)[number]>("All stories");
   const [query, setQuery] = useState("");
-  const [saved, setSaved] = useState<string[]>([]);
+  const [saved, setSaved] = useLocalStorage<string[]>(STORAGE_KEY, EMPTY_SAVED, parseSaved);
   const [savedOnly, setSavedOnly] = useState(false);
-  const [storageReady, setStorageReady] = useState(false);
-
-  // Hydrate saved stories after mount to avoid server/client markup mismatches.
-  useEffect(() => {
-    try {
-      const stored: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
-      const validSlugs = new Set(journalStories.map((story) => story.slug));
-      setSaved(Array.isArray(stored) ? stored.filter((slug): slug is string => typeof slug === "string" && validSlugs.has(slug)) : []);
-    } catch {
-      setSaved([]);
-    } finally {
-      setStorageReady(true);
-    }
-  }, []);
-
-  // Persist outside the state updater: React state transitions stay pure and repeatable.
-  useEffect(() => {
-    if (!storageReady) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    } catch {
-      // Browsers can block storage; bookmarks still work for the current session.
-    }
-  }, [saved, storageReady]);
 
   const toggleSaved = (slug: string) => {
     setSaved((current) => current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug]);
@@ -66,7 +46,7 @@ export default function JournalExplorer() {
     </section>
 
     {showFeatured && <section className="journal-feature container">
-      <Link href={`/journal/${featured.slug}`} className="journal-feature-image"><Image src={featured.image} alt={featured.imageAlt} fill priority sizes="(max-width: 760px) 100vw, 58vw"/><span className="journal-image-label">EDITOR'S NOTE · 01</span></Link>
+      <Link href={`/journal/${featured.slug}`} className="journal-feature-image"><Image src={featured.image} alt={featured.imageAlt} fill priority sizes="(max-width: 760px) 100vw, 58vw"/><span className="journal-image-label">EDITOR&apos;S NOTE · 01</span></Link>
       <div className="journal-feature-copy"><span className="eyebrow">{featured.category} · {featured.date}</span><h2><Link href={`/journal/${featured.slug}`}>{featured.title}</Link></h2><p>{featured.dek}</p><div className="journal-meta"><span>{featured.author}</span><span><Clock3 size={13}/> {featured.readTime} min read</span></div><Link className="journal-read-link" href={`/journal/${featured.slug}`}>Read the story <ArrowUpRight size={15}/></Link></div>
     </section>}
 
