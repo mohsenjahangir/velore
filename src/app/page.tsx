@@ -39,25 +39,25 @@ export default function Home() {
         <span>THE NEW STANDARD OF EVERYDAY</span>
       </div>
 
-      <section className="hero hero--campaign">
-        <Image
-          className="hero-background"
-          src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=88"
-          alt="VELORE contemporary fashion campaign"
-          fill
-          priority
-          sizes="100vw"
-        />
-        <div className="hero-shade" />
+      <section className="hero hero--campaign" aria-labelledby="home-hero-title">
         <div className="hero-copy hero-copy--campaign">
-          <span className="eyebrow hero-index">THE VELORE POINT OF VIEW &nbsp; / &nbsp; 2026</span>
-          <h1 className="serif">Wear what<br />moves <em>you.</em></h1>
+          <span className="eyebrow hero-index">THE VELORE POINT OF VIEW / 2026</span>
+          <h1 id="home-hero-title" className="serif">Wear what<br/>moves <em>you.</em></h1>
           <p>Thoughtful pieces. Beautiful proportions. A wardrobe that feels like you — today, tomorrow, always.</p>
           <Link href="/shop" className="button button--campaign">Discover the collection <span>↗</span></Link>
           <span className="hero-note">CONSIDERED DESIGN. EVERYDAY CONFIDENCE.</span>
         </div>
-        <div className="hero-side-note">A MORE PERSONAL KIND OF STYLE</div>
-        <div className="hero-pagination"><span>01</span><i /> 04</div>
+        <div className="hero-visual">
+          <Image
+            className="hero-background"
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=88"
+            alt="Contemporary women's fashion campaign"
+            fill
+            priority
+            sizes="(max-width: 700px) 100vw, 56vw"
+          />
+          <span className="hero-visual-caption">THE NEW SEASON / VELORE</span>
+        </div>
       </section>
 
       <div className="brand-strip">
