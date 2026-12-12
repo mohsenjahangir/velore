@@ -698,3 +698,12 @@ select:focus,.select:focus,.field:focus{border-color:#9e8a6d;box-shadow:0 0 0 2p
  .account-dialog h2{font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){.mega-menu,.header-search-panel,.collection-edit-card,.collection-edit-image img{animation:none!important;transition:none!important}}
+
+@media(max-width:700px){
+ .header:has(.nav.nav-open){height:auto;min-height:64px}
+ .header:has(.nav.nav-open) .header-inner{height:auto;min-height:64px;flex-wrap:wrap;justify-content:space-between}
+ .header:has(.nav.nav-open) .nav.nav-open{position:static;order:4;display:flex;width:100%;padding:12px 0 17px;border:0;background:transparent}
+ .header:has(.nav.nav-open) .mega-menu{position:static;order:5;width:100%;max-height:0;padding:0 20px}
+ .header:has(.nav.nav-open) .mega-menu.is-open{max-height:430px;padding:0 20px}
+ .header:has(.nav.nav-open) .header-search-panel{top:64px}
+}
