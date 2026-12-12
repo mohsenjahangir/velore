@@ -545,3 +545,17 @@ button:disabled{cursor:not-allowed}
  html{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Loading and detail states */
+.product-grid--loading{align-items:start}
+.product-card-skeleton{min-width:0}
+.product-skeleton-image{position:relative;aspect-ratio:.78;background:linear-gradient(110deg,#eeeae2 8%,#f7f5ef 18%,#eeeae2 33%);background-size:200% 100%;animation:velore-skeleton 1.4s linear infinite}
+.product-skeleton-meta,.product-skeleton-submeta{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.product-skeleton-meta span,.product-skeleton-meta i,.product-skeleton-submeta span,.product-skeleton-submeta b{display:block;height:9px;background:#e8e4dc;border-radius:2px}
+.product-skeleton-meta span{width:58%}.product-skeleton-meta i{width:20%}.product-skeleton-submeta span{width:34%}.product-skeleton-submeta b{width:12%}
+.quick-view-stock{display:block;margin-top:12px;color:var(--muted);font-size:11px}
+.quick-view-success{color:#60745b;font-size:11px}
+.gallery-thumbs button.selected{border-color:var(--ink)!important}
+@keyframes velore-skeleton{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.product-skeleton-image{animation:none}}
