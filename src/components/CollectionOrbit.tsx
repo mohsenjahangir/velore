@@ -6,7 +6,7 @@ import type { Product } from "@/types";
 
 export default function CollectionOrbit({ products }: { products: Product[] }) {
   const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((product) => product.category)))], [products]);
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState("Outerwear");
   const [activeIndex, setActiveIndex] = useState(0);
   const visibleProducts = useMemo(
     () => category === "All" ? products : products.filter((product) => product.category === category),
@@ -32,7 +32,7 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
       <div className="collection-orbit-intro">
         <span className="eyebrow">THE COLLECTION / THE VELORE EDIT</span>
         <h2 id="collection-orbit-title">A closer look<br/><em>at the details.</em></h2>
-        <p>Explore considered silhouettes, tactile fabrics and the pieces that make everyday dressing feel effortless.</p>
+        <p>A focused edit of considered outerwear, selected for its silhouette, texture and everyday versatility.</p>
         <div className="collection-orbit-categories" aria-label="Filter collection by category">
           {categories.map((item) => (
             <button key={item} type="button" className={category === item ? "is-active" : ""} aria-pressed={category === item} onClick={() => selectCategory(item)}>{item}</button>
