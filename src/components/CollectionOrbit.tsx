@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/types";
 
@@ -8,7 +8,6 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
   const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((product) => product.category)))], [products]);
   const [category, setCategory] = useState("All");
   const [activeIndex, setActiveIndex] = useState(0);
-  const touchStartX = useRef<number | null>(null);
   const visibleProducts = useMemo(
     () => category === "All" ? products : products.filter((product) => product.category === category),
     [category, products],
@@ -16,8 +15,6 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
   const safeIndex = visibleProducts.length ? activeIndex % visibleProducts.length : 0;
   const active = visibleProducts[safeIndex];
   const canNavigate = visibleProducts.length > 1;
-  const previous = visibleProducts[(safeIndex - 1 + visibleProducts.length) % visibleProducts.length];
-  const next = visibleProducts[(safeIndex + 1) % visibleProducts.length];
 
   const selectCategory = (value: string) => {
     setCategory(value);
@@ -33,9 +30,9 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
   return (
     <section className="collection-orbit-section container" aria-labelledby="collection-orbit-title">
       <div className="collection-orbit-intro">
-        <span className="eyebrow">THE COLLECTION / AN INTERACTIVE STUDY</span>
+        <span className="eyebrow">THE COLLECTION / THE VELORE EDIT</span>
         <h2 id="collection-orbit-title">A closer look<br/><em>at the details.</em></h2>
-        <p>Explore the VELORE edit in three dimensions. Choose a collection, move between pieces, and discover the details behind each design.</p>
+        <p>Explore considered silhouettes, tactile fabrics and the pieces that make everyday dressing feel effortless.</p>
         <div className="collection-orbit-categories" aria-label="Filter collection by category">
           {categories.map((item) => (
             <button key={item} type="button" className={category === item ? "is-active" : ""} aria-pressed={category === item} onClick={() => selectCategory(item)}>{item}</button>
@@ -45,38 +42,13 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
       </div>
 
       <div className="collection-orbit-showcase">
-        <div
-          className="collection-orbit-stage"
-          role="group"
-          tabIndex={0}
-          aria-roledescription="carousel"
-          aria-label="Product carousel. Use left and right arrow keys or swipe to change product."
-          onKeyDown={(event) => {
-            if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
-            if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
-          }}
-          onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
-          onTouchEnd={(event) => {
-            if (touchStartX.current === null) return;
-            const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
-            if (Math.abs(delta) > 45 && canNavigate) move(delta < 0 ? 1 : -1);
-            touchStartX.current = null;
-          }}
-        >
-          <div className="collection-orbit-disc collection-orbit-disc--outer"/>
-          <div className="collection-orbit-disc collection-orbit-disc--inner"/>
-          <button className="collection-orbit-card collection-orbit-card--previous" type="button" disabled={!canNavigate} onClick={() => move(-1)} aria-label={`Previous product: ${previous.name}`}>
-            <img src={previous.image} alt="" loading="lazy"/>
-            <span>{previous.name}</span>
-          </button>
-          <div key={active.slug} className="collection-orbit-card collection-orbit-card--active">
-            <img src={active.image} alt={active.name} loading="eager" fetchPriority="high"/>
+        <div className="collection-orbit-stage collection-orbit-stage--single">
+          <div className="collection-orbit-card collection-orbit-card--active" key={active.slug}>
+            <img src={active.image} alt={active.name} loading="eager" />
             <span className="collection-orbit-card-tag">{active.isNew ? "NEW ARRIVAL" : active.isBestSeller ? "BESTSELLER" : "THE EDIT"}</span>
           </div>
-          <button className="collection-orbit-card collection-orbit-card--next" type="button" disabled={!canNavigate} onClick={() => move(1)} aria-label={`Next product: ${next.name}`}>
-            <img src={next.image} alt="" loading="lazy"/>
-            <span>{next.name}</span>
-          </button>
+          <button className="collection-orbit-nav collection-orbit-nav--prev" type="button" disabled={!canNavigate} onClick={() => move(-1)} aria-label="Previous piece">←</button>
+          <button className="collection-orbit-nav collection-orbit-nav--next" type="button" disabled={!canNavigate} onClick={() => move(1)} aria-label="Next piece">→</button>
           <div className="collection-orbit-stage-mark">{String(safeIndex + 1).padStart(2, "0")} / {String(visibleProducts.length).padStart(2, "0")}</div>
         </div>
         <div className="collection-orbit-product" aria-live="polite">
@@ -87,8 +59,6 @@ export default function CollectionOrbit({ products }: { products: Product[] }) {
             <strong>${active.price.toLocaleString("en-US")}</strong>
           </div>
           <div className="collection-orbit-actions">
-            <button type="button" onClick={() => move(-1)} aria-label="Previous piece" disabled={!canNavigate}>←</button>
-            <button type="button" onClick={() => move(1)} aria-label="Next piece" disabled={!canNavigate}>→</button>
             <Link href={`/products/${active.slug}`}>View piece ↗</Link>
           </div>
         </div>
