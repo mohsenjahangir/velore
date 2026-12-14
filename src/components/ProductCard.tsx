@@ -1,16 +1,20 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Heart, X, ArrowUpRight, ShoppingBag, ZoomIn } from "lucide-react";
 import type { Product } from "@/types";
 import { useStore } from "@/store/useStore";
+import { useModalBehavior } from "@/hooks/useModalBehavior";
 
 export default function ProductCard({ product }: { product: Product }) {
  const [quickOpen,setQuickOpen]=useState(false);
  const [size,setSize]=useState(product.sizes[0]||"");
  const [color,setColor]=useState(product.colors[0]||"");
  const [added,setAdded]=useState(false);
+ const dialogRef=useRef<HTMLElement>(null);
+ const closeQuickView=useCallback(()=>setQuickOpen(false),[]);
+ useModalBehavior(dialogRef,quickOpen,closeQuickView);
  const saved=useStore(s=>s.wishlist.includes(product.id));
  const toggle=useStore(s=>s.toggleWishlist);
  const add=useStore(s=>s.addToCart);
@@ -21,13 +25,13 @@ export default function ProductCard({ product }: { product: Product }) {
     <Link className="product-image-link" href={`/products/${product.slug}`} aria-label={`View ${product.name}`}><Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"/></Link>
     <span className="image-zoom-hint" aria-hidden="true"><ZoomIn size={13}/> Discover the details</span>
     {product.isNew&&<span className="tag">NEW</span>}
-    <button className={`heart-btn ${saved?"active":""}`} onClick={()=>toggle(product.id)} aria-label={saved?"Remove from wishlist":"Add to wishlist"}><Heart size={18} fill={saved?"currentColor":"none"}/></button>
-    <button type="button" className="quick-view-trigger" onClick={()=>{setAdded(false);setQuickOpen(true)}}><span>Quick view</span><ArrowUpRight size={14}/></button>
+    <button className={`heart-btn ${saved?"active":""}`} onClick={()=>toggle(product.id)} aria-label={saved?"Remove from wishlist":"Add to wishlist"} aria-pressed={saved}><Heart size={18} fill={saved?"currentColor":"none"}/></button>
+    <button type="button" className="quick-view-trigger" aria-haspopup="dialog" onClick={()=>{setAdded(false);setQuickOpen(true)}}><span>Quick view</span><ArrowUpRight size={14}/></button>
    </div>
    <div className="product-meta"><div><Link href={`/products/${product.slug}`} className="product-name">{product.name}</Link><span className="product-category">{product.category}</span></div><strong>${product.price.toFixed(2)}</strong></div>
   </article>
   {quickOpen&&<div className="quick-view-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setQuickOpen(false)}}>
-   <section className="quick-view-dialog" role="dialog" aria-modal="true" aria-labelledby={`quick-view-${product.id}`}>
+   <section ref={dialogRef} tabIndex={-1} className="quick-view-dialog" role="dialog" aria-modal="true" aria-labelledby={`quick-view-${product.id}`}>
     <button className="quick-view-close" type="button" aria-label="Close quick view" onClick={()=>setQuickOpen(false)}><X size={19}/></button>
     <div className="quick-view-image"><Image src={product.image} alt={product.name} fill sizes="(max-width: 700px) 90vw, 420px"/></div>
     <div className="quick-view-content">
